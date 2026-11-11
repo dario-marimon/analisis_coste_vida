@@ -1,23 +1,23 @@
-# PostgreSQL para el almacén de datos de la práctica de APD.
+# MySQL para el almacén de datos de la práctica de APD.
 # Credenciales en .env (no versionado; plantilla en .env.example).
 services:
-  postgres:
-    image: postgres:18
-    container_name: apd-postgres
+  mysql:
+    image: mysql:8.4
+    container_name: apd-mysql
     restart: unless-stopped
     env_file: .env
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      # Desde la imagen 18, los datos van en /var/lib/postgresql/18/docker:
-      # se monta el directorio padre.
-      - apd_pgdata:/var/lib/postgresql
+      - apd_mysqldata:/var/lib/mysql
+      # Solo se ejecuta la primera vez, con el volumen vacío: crea las tablas.
+      - ./sql/crear_almacen.sql:/docker-entrypoint-initdb.d/crear_almacen.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
 
 volumes:
-  apd_pgdata:
-    name: apd_pgdata
+  apd_mysqldata:
+    name: apd_mysqldata

@@ -16,7 +16,7 @@ Preguntas:
 | `data/processed/` | Salidas intermedias |
 | `etl/python/` | `descargar_datos.py` (descarga las fuentes) y `perfilar_datos.py` (perfil de cada fuente) |
 | `etl/pentaho/` | Transformaciones y jobs de Pentaho |
-| `warehouse/` | PostgreSQL 18 en Docker (`docker-compose.yml`) y `sql/crear_almacen_v1.sql` |
+| `warehouse/` | MySQL 8.4 en Docker (`docker-compose.yml`) y `sql/crear_almacen.sql` |
 | `docs/` | `enunciado.md`, `propuesta_coste_de_la_vida.md` (propuesta inicial), `fase1_definicion.md` (apartado 1), `analisis_fuentes.md` (fuentes, diseño y decisiones) y `diagramas/` (diseño conceptual, lógico y físico del almacén) |
 | `visualizations/` | Visualizaciones |
 
@@ -29,7 +29,12 @@ python3 etl/python/descargar_datos.py      # solo descarga lo que falte
 python3 etl/python/perfilar_datos.py > data/processed/perfil_raw.txt
 
 cd warehouse
-cp .env.example .env                       # y cambiar la clave
-docker compose up -d
-docker exec -i apd-postgres psql -U apd -d apd_coste_vida < sql/crear_almacen_v1.sql
+cp .env.example .env                       # y cambiar las claves
+docker compose up -d                       # la primera vez crea las 7 tablas solo
+```
+
+Para volver a crear las tablas (vacías) a mano:
+
+```bash
+docker exec -i apd-mysql sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" apd_coste_vida' < sql/crear_almacen.sql
 ```
