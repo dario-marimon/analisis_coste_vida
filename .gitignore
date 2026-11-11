@@ -1,0 +1,8 @@
+# Credenciales (plantilla en warehouse/.env.example)
+.env
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.drawio.bkp
+.DS_Store

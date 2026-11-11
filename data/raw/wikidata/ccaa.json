@@ -1,0 +1,2080 @@
+{
+  "head" : {
+    "vars" : [ "ccaa", "ccaaLabel", "iso", "capital", "capitalLabel", "area", "coord", "nuts" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107356467"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-IB"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8826"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4991.66"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(3.0 39.5)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES53"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Baleares"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palma de Mallorca"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107356469"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-PM"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8826"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4991.66"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(3.02948 39.60992)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES530"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Baleares"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palma de Mallorca"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81801"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-VI"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14318"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3037"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.75 42.833333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES211"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Álava"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Vitoria"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81802"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AL"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10400"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8774"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.444722222 37.018611111)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES611"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Almería"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Almería"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81803"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-BA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15679"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "21766"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.167 38.667)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES431"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Badajoz"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Badajoz"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81972"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CO"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5818"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "13550"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.83333333 38.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES613"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Córdoba"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Córdoba"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81977"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CC"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15678"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "19868"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.0 39.667)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES432"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Cáceres"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cáceres"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15682"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7385"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.75 36.5)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES612"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Cádiz"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cádiz"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82142"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-GR"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8810"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12531"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.25 37.25)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES614"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Granada"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Granada"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3908"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-GA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14314"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "29574"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-7.9 42.8)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES11"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Galicia"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santiago de Compostela"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3934"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AS"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21414421"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10603.57"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.847777777 43.361388888)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES12"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Asturias"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Oviedo"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3946"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CB"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12233"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5321"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.0 43.333333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES13"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cantabria"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santander"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3995"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-PV"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14318"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7234"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.75 43.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES21"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "País Vasco"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Vitoria"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4018"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-NC"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10282"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10391"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.65 42.816666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES22"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Navarra"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pamplona"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4040"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AR"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10305"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "47719"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.0 41.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES24"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aragón"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Zaragoza"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24004404"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-NA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.65138 42.8233)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES220"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Navarra"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24271891"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-MU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.1305431 37.9923795)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES620"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Murcia"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1492"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "31895"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(1.566666666 41.85)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES51"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cataluña"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Barcelona"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5720"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-VC"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8818"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "23255"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.75 39.5)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES52"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Comunidad Valenciana"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valencia"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5727"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-RI"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31917806"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5045"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.5 42.25)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES23"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "La Rioja"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Logroño"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "94223"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.781944444 41.754444444)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES41"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castilla y León"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5748"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CM"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5836"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "79463"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.000033333 39.500011111)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES42"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castilla-La Mancha"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Toledo"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5756"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-MD"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2807"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8028"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.69063 40.42526)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES30"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Comunidad de Madrid"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Madrid"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5772"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-MC"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24019772"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11313"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.833333333 38.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES62"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Murcia"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ciudad de Murcia"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5777"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-EX"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14323"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "41634"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.15 39.2)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES43"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Extremadura"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mérida"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8717"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "87268"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.9875 37.405)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES61"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andalucía"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sevilla"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55182"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-HU"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31916975"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "15637.59"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.166666666 42.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES241"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Huesca"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Huesca"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55271"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-BU"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9580"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14022"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.666666666 42.383333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES412"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Burgos"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Burgos"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55276"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-SO"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12155"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10303"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.666666666 41.666666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES417"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Soria"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Soria"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55283"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-SG"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15684"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6949"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.0 41.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES416"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Segovia"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Segovia"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55288"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AV"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15688"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8048"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.929030555 40.616091666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES411"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Ávila"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ávila"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q93366"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-BI"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8692"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2217"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.932222222 43.261944444)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES213"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Vizcaya"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bilbao"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95010"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-SS"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10313"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1980"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.166666666 43.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES212"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guipúzcoa"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Sebastián"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95027"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-LU"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11125"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9856"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-7.5 43.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES112"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Lugo"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lugo"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95028"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-MA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8851"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7308"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.416666666 36.716666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES617"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Málaga"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Málaga"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95038"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-OR"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99151"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7273.2"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-7.5 42.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES113"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Orense"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Orense"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95080"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-GC"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4066"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-14.333333333 28.333333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES701"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Las Palmas"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Las Palmas de Gran Canaria"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95086"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-PO"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24014203"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4495"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-8.633333333 42.433333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES114"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Pontevedra"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ciudad de Pontevedra"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-SE"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8717"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14036"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.5 37.5)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES618"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Sevilla"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sevilla"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99976"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-TF"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24014650"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3381"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-17.333333333 28.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES702"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Santa Cruz de Tenerife"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santa Cruz de Tenerife"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54888"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CU"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15098"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17141"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.0 40.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES423"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Cuenca"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cuenca"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54889"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AB"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15095"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14858"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.0 38.833333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES421"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Albacete"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Albacete"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54925"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-GU"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11953"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10834"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.5 40.833333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES424"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Guadalajara"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guadalajara"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54925"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-GU"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11953"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12167"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.5 40.833333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES424"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Guadalajara"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guadalajara"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54929"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-TO"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5836"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "15368"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.0 39.833333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES425"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Toledo"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Toledo"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54932"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CR"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56241563"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "19813"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.0 39.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES422"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Ciudad Real"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ciudad Real"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54942"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CS"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15092"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6632"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.166666666 40.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES522"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Castellón"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castellón de la Plana"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54955"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-TE"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55868696"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14804"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.666666666 40.666666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES242"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Teruel"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ciudad de Teruel"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5813"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CN"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7447"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-15.75 28.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES7"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Canarias"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Las Palmas de Gran Canaria"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5813"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CN"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14328"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7447"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-15.75 28.0)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES7"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Canarias"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santa Cruz de Tenerife"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5823"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CE"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5823"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "18.5"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.3 35.886667)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES63"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ceuta"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ceuta"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5831"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-ML"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23984135"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12.338"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.9475 35.2825)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES64"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Melilla"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Melilla"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7194"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-GI"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7038"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5910"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.666666666 42.166666666)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES512"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Gerona"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gerona"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q71080"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-SA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15695"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12349"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.0 40.83)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES415"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Salamanca"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Salamanca"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q71097"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-VA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8356"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8111"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.666666666 41.583333333)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES418"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Valladolid"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valladolid"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q71113"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-ZA"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15696"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10559"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.0 41.75)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES419"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Zamora"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Zamora"
+      }
+    }, {
+      "ccaa" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q71140"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-LE"
+      },
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15699"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "15570"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.8406603 42.620046)"
+      },
+      "nuts" : {
+        "type" : "literal",
+        "value" : "ES413"
+      },
+      "ccaaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de León"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "León"
+      }
+    } ]
+  }
+}

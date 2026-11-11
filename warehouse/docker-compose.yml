@@ -1,0 +1,23 @@
+# PostgreSQL para el almacén de datos de la práctica de APD.
+# Credenciales en .env (no versionado; plantilla en .env.example).
+services:
+  postgres:
+    image: postgres:18
+    container_name: apd-postgres
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "5432:5432"
+    volumes:
+      # Desde la imagen 18, los datos van en /var/lib/postgresql/18/docker:
+      # se monta el directorio padre.
+      - apd_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  apd_pgdata:
+    name: apd_pgdata
