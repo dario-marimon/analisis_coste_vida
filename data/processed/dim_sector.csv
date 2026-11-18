@@ -1,0 +1,5 @@
+id_sector,cod_sector,nombre_sector
+1,B_S,"Total (industria, construcción y servicios)"
+2,B_E,Industria
+3,F,Construcción
+4,G_S,Servicios

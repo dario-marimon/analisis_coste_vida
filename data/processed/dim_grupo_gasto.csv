@@ -1,0 +1,15 @@
+id_grupo,cod_grupo,nombre_grupo
+1,00,Total (índice general / gasto total)
+2,01,Alimentos y bebidas no alcohólicas
+3,02,"Bebidas alcohólicas, tabaco y estupefacientes"
+4,03,Vestido y calzado
+5,04,"Vivienda, agua, electricidad, gas y otros combustibles"
+6,05,"Muebles, artículos del hogar y artículos para el mantenimiento corriente del hogar"
+7,06,Sanidad
+8,07,Transporte
+9,08,Información y comunicaciones
+10,09,"Actividades recreativas, deporte y cultura"
+11,10,Servicios de educación
+12,11,Restaurantes y servicios de alojamiento
+13,12,Seguros y servicios financieros
+14,13,"Cuidado personal, protección social, y bienes y servicios diversos"
