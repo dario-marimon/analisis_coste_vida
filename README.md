@@ -13,11 +13,10 @@ Preguntas:
 | Ruta | Contenido |
 |---|---|
 | `data/raw/` | Fuentes tal como se descargan (INE, Wikidata, GISCO). Ver `data/README.md` |
-| `data/processed/` | Salidas intermedias |
-| `etl/python/` | `descargar_datos.py` (descarga las fuentes) y `perfilar_datos.py` (perfil de cada fuente) |
-| `etl/pentaho/` | Transformaciones y jobs de Pentaho |
-| `warehouse/` | MySQL 8.4 en Docker (`docker-compose.yml`) y `sql/crear_almacen.sql` |
-| `docs/` | `enunciado.md`, `propuesta_coste_de_la_vida.md` (propuesta inicial), `fase1_definicion.md` (apartado 1), `analisis_fuentes.md` (fuentes, diseño y decisiones) y `diagramas/` (diseño conceptual, lógico y físico del almacén) |
+| `data/processed/` | Tablas del almacén en CSV y validaciones, generadas por Pentaho |
+| `etl/python/` | Descarga y perfilado de las fuentes |
+| `etl/pentaho/` | ETL: `etl_completo.kjb` y cuatro transformaciones |
+| `warehouse/` | MySQL 8.4 en Docker y `sql/crear_almacen.sql` |
 | `visualizations/` | Visualizaciones |
 
 ## Uso
@@ -25,16 +24,9 @@ Preguntas:
 Desde la raíz del repo:
 
 ```bash
-python3 etl/python/descargar_datos.py      # solo descarga lo que falte
-python3 etl/python/perfilar_datos.py > data/processed/perfil_raw.txt
-
-cd warehouse
-cp .env.example .env                       # y cambiar las claves
-docker compose up -d                       # la primera vez crea las 7 tablas solo
+python3 etl/python/descargar_datos.py                    # descarga las fuentes que falten
+(cd warehouse && docker compose up -d)                   # MySQL (necesita warehouse/.env)
+kitchen.sh -file="$(pwd)/etl/pentaho/etl_completo.kjb"   # ETL: CSV en data/processed y carga en MySQL
 ```
 
-Para volver a crear las tablas (vacías) a mano:
-
-```bash
-docker exec -i apd-mysql sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" apd_coste_vida' < sql/crear_almacen.sql
-```
+Para la carga en MySQL, Pentaho necesita el driver `mysql-connector-j` en `data-integration/lib/` y las variables `APD_DB_HOST`, `APD_DB_PORT`, `APD_DB_NAME`, `APD_DB_USER` y `APD_DB_PASSWORD` en `~/.kettle/kettle.properties`.

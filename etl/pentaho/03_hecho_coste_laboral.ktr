@@ -493,6 +493,73 @@ las leen de DIR_SALIDA para buscar id_territorio, id_grupo e id_sector, así que
       <drawshadow>Y</drawshadow>
     </notepad>
   </notepads>
+  <connection>
+    <name>apd_mysql</name>
+    <server>${APD_DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${APD_DB_NAME}</database>
+    <port>${APD_DB_PORT}</port>
+    <username>${APD_DB_USER}</username>
+    <password>${APD_DB_PASSWORD}</password>
+    <servername />
+    <data_tablespace />
+    <index_tablespace />
+    <attributes>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useSSL</code>
+        <attribute>false</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.rewriteBatchedStatements</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>${APD_DB_PORT}</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>STREAM_RESULTS</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
   <order>
     <hop>
       <from>Leer ETCL (CSV INE)</from>
@@ -572,6 +639,11 @@ las leen de DIR_SALIDA para buscar id_territorio, id_grupo e id_sector, así que
     <hop>
       <from>Leer dim_sector</from>
       <to>Coste: id_sector</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Columnas de hecho_coste_laboral</from>
+      <to>hecho_coste_laboral (MySQL)</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -1168,7 +1240,7 @@ var falla_suma = (dif_suma != null &amp;&amp; dif_suma &gt; 0.005) ? 'S' : 'N';<
     <name>Columnas de hecho_coste_laboral</name>
     <type>SelectValues</type>
     <description />
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution />
     <copies>1</copies>
     <partitioning>
@@ -1925,6 +1997,64 @@ var falla_suma = (dif_suma != null &amp;&amp; dif_suma &gt; 0.005) ? 'S' : 'N';<
     <GUI>
       <xloc>1500</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>hecho_coste_laboral (MySQL)</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>apd_mysql</connection>
+    <schema />
+    <table>hecho_coste_laboral</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_tiempo</column_name>
+        <stream_name>id_tiempo</stream_name>
+      </field>
+      <field>
+        <column_name>id_territorio</column_name>
+        <stream_name>id_territorio</stream_name>
+      </field>
+      <field>
+        <column_name>id_sector</column_name>
+        <stream_name>id_sector</stream_name>
+      </field>
+      <field>
+        <column_name>coste_salarial_total</column_name>
+        <stream_name>coste_salarial_total</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>2020</xloc>
+      <yloc>200</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

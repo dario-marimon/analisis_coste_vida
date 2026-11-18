@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <transformation>
   <info>
     <name>01_dimensiones</name>
     <description>Dimensiones del almacén: dim_tiempo, dim_grupo_gasto, dim_sector y dim_territorio (Wikidata, GISCO)</description>
-    <extended_description/>
-    <trans_version/>
+    <extended_description />
+    <trans_version />
     <trans_type>Normal</trans_type>
     <directory>/</directory>
     <parameters>
@@ -21,12 +21,12 @@
     </parameters>
     <log>
       <trans-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <size_limit_lines/>
-        <interval/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <size_limit_lines />
+        <interval />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -51,37 +51,37 @@
           <id>LINES_READ</id>
           <enabled>Y</enabled>
           <name>LINES_READ</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_WRITTEN</id>
           <enabled>Y</enabled>
           <name>LINES_WRITTEN</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_UPDATED</id>
           <enabled>Y</enabled>
           <name>LINES_UPDATED</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_INPUT</id>
           <enabled>Y</enabled>
           <name>LINES_INPUT</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_OUTPUT</id>
           <enabled>Y</enabled>
           <name>LINES_OUTPUT</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_REJECTED</id>
           <enabled>Y</enabled>
           <name>LINES_REJECTED</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>ERRORS</id>
@@ -135,11 +135,11 @@
         </field>
       </trans-log-table>
       <perf-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <interval/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <interval />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -217,10 +217,10 @@
         </field>
       </perf-log-table>
       <channel-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -283,10 +283,10 @@
         </field>
       </channel-log-table>
       <step-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -359,10 +359,10 @@
         </field>
       </step-log-table>
       <metrics-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -411,9 +411,9 @@
       </metrics-log-table>
     </log>
     <maxdate>
-      <connection/>
-      <table/>
-      <field/>
+      <connection />
+      <table />
+      <field />
       <offset>0.0</offset>
       <maxdiff>0.0</maxdiff>
     </maxdate>
@@ -424,7 +424,7 @@
     <feedback_shown>Y</feedback_shown>
     <feedback_size>50000</feedback_size>
     <using_thread_priorities>Y</using_thread_priorities>
-    <shared_objects_file/>
+    <shared_objects_file />
     <capture_step_performance>N</capture_step_performance>
     <step_performance_capturing_delay>1000</step_performance_capturing_delay>
     <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
@@ -493,8 +493,8 @@ dim_sector: se traduce el nombre larguísimo del total de la ETCL (B_S ...) a un
     <notepad>
       <note>3. dim_territorio. Wikidata no tiene el código INE: se une por ISO 3166-2 con una tabla de correspondencias
 (19 comunidades + Nacional). Wikidata trae 57 entidades (provincias incluidas): al buscar por ISO solo quedan
-las comunidades. Limpieza: Canarias duplicada (2 capitales -> se concatenan), NUTS ES7 -> ES70, QID desde la URI,
-coordenadas WKT Point(lon lat) -> lat/lon, Castilla y León sin capital (nulo justificado: no tiene capital oficial).
+las comunidades. Limpieza: Canarias duplicada (2 capitales -&gt; se concatenan), NUTS ES7 -&gt; ES70, QID desde la URI,
+coordenadas WKT Point(lon lat) -&gt; lat/lon, Castilla y León sin capital (nulo justificado: no tiene capital oficial).
 GISCO: se comprueba que los 19 NUTS existen en los polígonos del mapa.</note>
       <xloc>896</xloc>
       <yloc>640</yloc>
@@ -539,6 +539,73 @@ Después van 02_hecho_precios, 03_hecho_coste_laboral y 04_hecho_gasto_hogares (
       <drawshadow>Y</drawshadow>
     </notepad>
   </notepads>
+  <connection>
+    <name>apd_mysql</name>
+    <server>${APD_DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${APD_DB_NAME}</database>
+    <port>${APD_DB_PORT}</port>
+    <username>${APD_DB_USER}</username>
+    <password>${APD_DB_PASSWORD}</password>
+    <servername />
+    <data_tablespace />
+    <index_tablespace />
+    <attributes>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useSSL</code>
+        <attribute>false</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.rewriteBatchedStatements</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>${APD_DB_PORT}</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>STREAM_RESULTS</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
   <order>
     <hop>
       <from>Generar 300 meses</from>
@@ -670,17 +737,37 @@ Después van 02_hecho_precios, 03_hecho_coste_laboral y 04_hecho_gasto_hogares (
       <to>Enriquecer con Wikidata</to>
       <enabled>Y</enabled>
     </hop>
+    <hop>
+      <from>Grupos de gasto (ECOICOP)</from>
+      <to>dim_grupo_gasto (MySQL)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sectores de la ETCL</from>
+      <to>dim_sector (MySQL)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Columnas de dim_territorio</from>
+      <to>dim_territorio (MySQL)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar dim_tiempo</from>
+      <to>dim_tiempo (MySQL)</to>
+      <enabled>Y</enabled>
+    </hop>
   </order>
   <step>
     <name>Calcular calendario</name>
     <type>ScriptValueMod</type>
-    <description/>
+    <description />
     <distribute>N</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <compatible>N</compatible>
     <optimizationLevel>9</optimizationLevel>
@@ -828,8 +915,8 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
         <replace>N</replace>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -845,13 +932,13 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
   <step>
     <name>Columnas de dim_territorio</name>
     <type>SelectValues</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
@@ -889,8 +976,8 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -906,26 +993,26 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
   <step>
     <name>Contador de meses</name>
     <type>Sequence</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <valuename>n_mes</valuename>
     <use_database>N</use_database>
-    <connection/>
-    <schema/>
+    <connection />
+    <schema />
     <seqname>SEQ_</seqname>
     <use_counter>Y</use_counter>
-    <counter_name/>
+    <counter_name />
     <start_at>0</start_at>
     <increment_by>1</increment_by>
     <max_value>999999999</max_value>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -941,74 +1028,74 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
   <step>
     <name>Correspondencias INE-ISO</name>
     <type>DataGrid</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
         <name>id_territorio</name>
         <type>Integer</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>cod_ine</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>nombre</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>nivel</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>cod_iso</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
     </fields>
     <data>
@@ -1017,7 +1104,7 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
         <item>00</item>
         <item>Total Nacional</item>
         <item>Nacional</item>
-        <item/>
+        <item />
       </line>
       <line>
         <item>2</item>
@@ -1153,8 +1240,8 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
         <item>ES-ML</item>
       </line>
     </data>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1170,13 +1257,13 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
   <step>
     <name>Enriquecer con Wikidata</name>
     <type>StreamLookup</type>
-    <description/>
+    <description />
     <distribute>N</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <from>Limpiar Wikidata</from>
     <input_sorted>N</input_sorted>
@@ -1191,42 +1278,42 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
       <value>
         <name>qid_wikidata</name>
         <rename>qid_wikidata</rename>
-        <default/>
+        <default />
         <type>String</type>
       </value>
       <value>
         <name>cod_nuts</name>
         <rename>cod_nuts</rename>
-        <default/>
+        <default />
         <type>String</type>
       </value>
       <value>
         <name>capital</name>
         <rename>capital</rename>
-        <default/>
+        <default />
         <type>String</type>
       </value>
       <value>
         <name>superficie</name>
         <rename>superficie</rename>
-        <default/>
+        <default />
         <type>Number</type>
       </value>
       <value>
         <name>lat</name>
         <rename>lat</rename>
-        <default/>
+        <default />
         <type>Number</type>
       </value>
       <value>
         <name>lon</name>
         <rename>lon</rename>
-        <default/>
+        <default />
         <type>Number</type>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1242,13 +1329,13 @@ else etiqueta_periodo = 'Normalización (desde 2024)';</jsScript_script>
   <step>
     <name>Extraer campos de Wikidata</name>
     <type>ScriptValueMod</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <compatible>N</compatible>
     <optimizationLevel>9</optimizationLevel>
@@ -1325,8 +1412,8 @@ var coord = campo('coord');</jsScript_script>
         <replace>N</replace>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1342,13 +1429,13 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Filas de año</name>
     <type>SelectValues</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
@@ -1375,8 +1462,8 @@ var coord = campo('coord');</jsScript_script>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1392,13 +1479,13 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Filas de mes</name>
     <type>SelectValues</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
@@ -1423,8 +1510,8 @@ var coord = campo('coord');</jsScript_script>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1440,13 +1527,13 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Filas de trimestre</name>
     <type>SelectValues</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
@@ -1472,8 +1559,8 @@ var coord = campo('coord');</jsScript_script>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1489,22 +1576,22 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Generar 300 meses</name>
     <type>RowGenerator</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
         <name>anio_inicio</name>
         <type>Integer</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <nullif>2002</nullif>
         <length>-1</length>
         <precision>-1</precision>
@@ -1513,11 +1600,11 @@ var coord = campo('coord');</jsScript_script>
     </fields>
     <limit>300</limit>
     <never_ending>N</never_ending>
-    <interval_in_ms/>
-    <row_time_field/>
-    <last_time_field/>
-    <attributes/>
-    <cluster_schema/>
+    <interval_in_ms />
+    <row_time_field />
+    <last_time_field />
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1533,50 +1620,50 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Grupos de gasto (ECOICOP)</name>
     <type>DataGrid</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
         <name>id_grupo</name>
         <type>Integer</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>cod_grupo</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>nombre_grupo</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
     </fields>
     <data>
@@ -1651,8 +1738,8 @@ var coord = campo('coord');</jsScript_script>
         <item>Cuidado personal, protección social, y bienes y servicios diversos</item>
       </line>
     </data>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1668,16 +1755,16 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Leer GISCO (GeoJSON)</name>
     <type>JsonInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <include>N</include>
-    <include_field/>
+    <include_field />
     <rownum>N</rownum>
     <addresultfile>N</addresultfile>
     <readurl>N</readurl>
@@ -1687,11 +1774,11 @@ var coord = campo('coord');</jsScript_script>
     <ignoreMissingPath>Y</ignoreMissingPath>
     <defaultPathLeafToNull>Y</defaultPathLeafToNull>
     <includeNulls>N</includeNulls>
-    <rownum_field/>
+    <rownum_field />
     <file>
       <name>${DIR_RAW}/gisco/NUTS_RG_10M_2024_4326_LEVL_2.geojson</name>
-      <filemask/>
-      <exclude_filemask/>
+      <filemask />
+      <exclude_filemask />
       <file_required>Y</file_required>
       <include_subfolders>N</include_subfolders>
     </file>
@@ -1700,10 +1787,10 @@ var coord = campo('coord');</jsScript_script>
         <name>nuts_id</name>
         <path>$.features[*].properties.NUTS_ID</path>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <trim_type>both</trim_type>
@@ -1713,10 +1800,10 @@ var coord = campo('coord');</jsScript_script>
         <name>pais</name>
         <path>$.features[*].properties.CNTR_CODE</path>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <trim_type>both</trim_type>
@@ -1726,17 +1813,17 @@ var coord = campo('coord');</jsScript_script>
     <limit>0</limit>
     <IsInFields>N</IsInFields>
     <IsAFile>N</IsAFile>
-    <valueField/>
-    <shortFileFieldName/>
-    <pathFieldName/>
-    <hiddenFieldName/>
-    <lastModificationTimeFieldName/>
-    <uriNameFieldName/>
-    <rootUriNameFieldName/>
-    <extensionFieldName/>
-    <sizeFieldName/>
-    <attributes/>
-    <cluster_schema/>
+    <valueField />
+    <shortFileFieldName />
+    <pathFieldName />
+    <hiddenFieldName />
+    <lastModificationTimeFieldName />
+    <uriNameFieldName />
+    <rootUriNameFieldName />
+    <extensionFieldName />
+    <sizeFieldName />
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1752,16 +1839,16 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Leer Wikidata (SPARQL)</name>
     <type>JsonInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <include>N</include>
-    <include_field/>
+    <include_field />
     <rownum>N</rownum>
     <addresultfile>N</addresultfile>
     <readurl>N</readurl>
@@ -1771,11 +1858,11 @@ var coord = campo('coord');</jsScript_script>
     <ignoreMissingPath>Y</ignoreMissingPath>
     <defaultPathLeafToNull>Y</defaultPathLeafToNull>
     <includeNulls>N</includeNulls>
-    <rownum_field/>
+    <rownum_field />
     <file>
       <name>${DIR_RAW}/wikidata/ccaa.json</name>
-      <filemask/>
-      <exclude_filemask/>
+      <filemask />
+      <exclude_filemask />
       <file_required>Y</file_required>
       <include_subfolders>N</include_subfolders>
     </file>
@@ -1784,10 +1871,10 @@ var coord = campo('coord');</jsScript_script>
         <name>resultado</name>
         <path>$.results.bindings[*]</path>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <trim_type>both</trim_type>
@@ -1797,17 +1884,17 @@ var coord = campo('coord');</jsScript_script>
     <limit>0</limit>
     <IsInFields>N</IsInFields>
     <IsAFile>N</IsAFile>
-    <valueField/>
-    <shortFileFieldName/>
-    <pathFieldName/>
-    <hiddenFieldName/>
-    <lastModificationTimeFieldName/>
-    <uriNameFieldName/>
-    <rootUriNameFieldName/>
-    <extensionFieldName/>
-    <sizeFieldName/>
-    <attributes/>
-    <cluster_schema/>
+    <valueField />
+    <shortFileFieldName />
+    <pathFieldName />
+    <hiddenFieldName />
+    <lastModificationTimeFieldName />
+    <uriNameFieldName />
+    <rootUriNameFieldName />
+    <extensionFieldName />
+    <sizeFieldName />
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1823,13 +1910,13 @@ var coord = campo('coord');</jsScript_script>
   <step>
     <name>Limpiar Wikidata</name>
     <type>ScriptValueMod</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <compatible>N</compatible>
     <optimizationLevel>9</optimizationLevel>
@@ -1909,8 +1996,8 @@ if (coord != null) {
         <replace>N</replace>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1926,20 +2013,20 @@ if (coord != null) {
   <step>
     <name>Ordenar dim_tiempo</name>
     <type>SortRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <directory>%%java.io.tmpdir%%</directory>
     <prefix>out</prefix>
     <sort_size>1000000</sort_size>
-    <free_memory/>
+    <free_memory />
     <compress>N</compress>
-    <compress_variable/>
+    <compress_variable />
     <unique_rows>N</unique_rows>
     <fields>
       <field>
@@ -1951,8 +2038,8 @@ if (coord != null) {
         <presorted>N</presorted>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1968,20 +2055,20 @@ if (coord != null) {
   <step>
     <name>Ordenar por ISO</name>
     <type>SortRows</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <directory>%%java.io.tmpdir%%</directory>
     <prefix>out</prefix>
     <sort_size>1000000</sort_size>
-    <free_memory/>
+    <free_memory />
     <compress>N</compress>
-    <compress_variable/>
+    <compress_variable />
     <unique_rows>N</unique_rows>
     <fields>
       <field>
@@ -1993,8 +2080,8 @@ if (coord != null) {
         <presorted>N</presorted>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2010,21 +2097,21 @@ if (coord != null) {
   <step>
     <name>Quitar duplicados por ISO</name>
     <type>GroupBy</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <all_rows>N</all_rows>
     <ignore_aggregate>N</ignore_aggregate>
-    <field_ignore/>
+    <field_ignore />
     <directory>%%java.io.tmpdir%%</directory>
     <prefix>grp</prefix>
     <add_linenr>N</add_linenr>
-    <linenr_fieldname/>
+    <linenr_fieldname />
     <give_back_row>N</give_back_row>
     <group>
       <field>
@@ -2036,31 +2123,31 @@ if (coord != null) {
         <aggregate>uri</aggregate>
         <subject>uri</subject>
         <type>FIRST</type>
-        <valuefield/>
+        <valuefield />
       </field>
       <field>
         <aggregate>etiqueta</aggregate>
         <subject>etiqueta</subject>
         <type>FIRST</type>
-        <valuefield/>
+        <valuefield />
       </field>
       <field>
         <aggregate>nuts</aggregate>
         <subject>nuts</subject>
         <type>FIRST</type>
-        <valuefield/>
+        <valuefield />
       </field>
       <field>
         <aggregate>area</aggregate>
         <subject>area</subject>
         <type>FIRST</type>
-        <valuefield/>
+        <valuefield />
       </field>
       <field>
         <aggregate>coord</aggregate>
         <subject>coord</subject>
         <type>FIRST</type>
-        <valuefield/>
+        <valuefield />
       </field>
       <field>
         <aggregate>capitales</aggregate>
@@ -2069,8 +2156,8 @@ if (coord != null) {
         <valuefield> / </valuefield>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2086,50 +2173,50 @@ if (coord != null) {
   <step>
     <name>Sectores de la ETCL</name>
     <type>DataGrid</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <fields>
       <field>
         <name>id_sector</name>
         <type>Integer</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>cod_sector</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
       <field>
         <name>nombre_sector</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
-        <field_null_if/>
+        <field_null_if />
       </field>
     </fields>
     <data>
@@ -2154,8 +2241,8 @@ if (coord != null) {
         <item>Servicios</item>
       </line>
     </data>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2171,22 +2258,22 @@ if (coord != null) {
   <step>
     <name>Solo regiones de España</name>
     <type>FilterRows</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <send_true_to>Validar NUTS en GISCO</send_true_to>
-    <send_false_to/>
+    <send_false_to />
     <compare>
       <condition>
         <negated>N</negated>
         <leftvalue>pais</leftvalue>
         <function>=</function>
-        <rightvalue/>
+        <rightvalue />
         <value>
           <name>constant</name>
           <type>String</type>
@@ -2194,12 +2281,12 @@ if (coord != null) {
           <length>-1</length>
           <precision>-1</precision>
           <isnull>N</isnull>
-          <mask/>
+          <mask />
         </value>
       </condition>
     </compare>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2215,13 +2302,13 @@ if (coord != null) {
   <step>
     <name>Validar NUTS en GISCO</name>
     <type>StreamLookup</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <from>Solo regiones de España</from>
     <input_sorted>N</input_sorted>
@@ -2236,12 +2323,12 @@ if (coord != null) {
       <value>
         <name>nuts_id</name>
         <rename>nuts_gisco</rename>
-        <default/>
+        <default />
         <type>String</type>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2257,13 +2344,13 @@ if (coord != null) {
   <step>
     <name>dim_grupo_gasto.csv</name>
     <type>TextFileOutput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -2274,9 +2361,9 @@ if (coord != null) {
     <format>UNIX</format>
     <compression>None</compression>
     <encoding>UTF-8</encoding>
-    <endedLine/>
+    <endedLine />
     <fileNameInField>N</fileNameInField>
-    <fileNameField/>
+    <fileNameField />
     <create_parent_folder>Y</create_parent_folder>
     <file>
       <name>${DIR_SALIDA}/dim_grupo_gasto</name>
@@ -2289,7 +2376,7 @@ if (coord != null) {
       <add_date>N</add_date>
       <add_time>N</add_time>
       <SpecifyFormat>N</SpecifyFormat>
-      <date_time_format/>
+      <date_time_format />
       <add_to_result_filenames>Y</add_to_result_filenames>
       <pad>N</pad>
       <fast_dump>N</fast_dump>
@@ -2300,10 +2387,10 @@ if (coord != null) {
         <name>id_grupo</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2311,11 +2398,11 @@ if (coord != null) {
       <field>
         <name>cod_grupo</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2323,18 +2410,18 @@ if (coord != null) {
       <field>
         <name>nombre_grupo</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2350,13 +2437,13 @@ if (coord != null) {
   <step>
     <name>dim_sector.csv</name>
     <type>TextFileOutput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -2367,9 +2454,9 @@ if (coord != null) {
     <format>UNIX</format>
     <compression>None</compression>
     <encoding>UTF-8</encoding>
-    <endedLine/>
+    <endedLine />
     <fileNameInField>N</fileNameInField>
-    <fileNameField/>
+    <fileNameField />
     <create_parent_folder>Y</create_parent_folder>
     <file>
       <name>${DIR_SALIDA}/dim_sector</name>
@@ -2382,7 +2469,7 @@ if (coord != null) {
       <add_date>N</add_date>
       <add_time>N</add_time>
       <SpecifyFormat>N</SpecifyFormat>
-      <date_time_format/>
+      <date_time_format />
       <add_to_result_filenames>Y</add_to_result_filenames>
       <pad>N</pad>
       <fast_dump>N</fast_dump>
@@ -2393,10 +2480,10 @@ if (coord != null) {
         <name>id_sector</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2404,11 +2491,11 @@ if (coord != null) {
       <field>
         <name>cod_sector</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2416,18 +2503,18 @@ if (coord != null) {
       <field>
         <name>nombre_sector</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2443,13 +2530,13 @@ if (coord != null) {
   <step>
     <name>dim_territorio.csv</name>
     <type>TextFileOutput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -2460,9 +2547,9 @@ if (coord != null) {
     <format>UNIX</format>
     <compression>None</compression>
     <encoding>UTF-8</encoding>
-    <endedLine/>
+    <endedLine />
     <fileNameInField>N</fileNameInField>
-    <fileNameField/>
+    <fileNameField />
     <create_parent_folder>Y</create_parent_folder>
     <file>
       <name>${DIR_SALIDA}/dim_territorio</name>
@@ -2475,7 +2562,7 @@ if (coord != null) {
       <add_date>N</add_date>
       <add_time>N</add_time>
       <SpecifyFormat>N</SpecifyFormat>
-      <date_time_format/>
+      <date_time_format />
       <add_to_result_filenames>Y</add_to_result_filenames>
       <pad>N</pad>
       <fast_dump>N</fast_dump>
@@ -2486,10 +2573,10 @@ if (coord != null) {
         <name>id_territorio</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2497,11 +2584,11 @@ if (coord != null) {
       <field>
         <name>nombre</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2509,11 +2596,11 @@ if (coord != null) {
       <field>
         <name>nivel</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2521,11 +2608,11 @@ if (coord != null) {
       <field>
         <name>cod_ine</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2533,11 +2620,11 @@ if (coord != null) {
       <field>
         <name>cod_iso</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2545,11 +2632,11 @@ if (coord != null) {
       <field>
         <name>cod_nuts</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2557,11 +2644,11 @@ if (coord != null) {
       <field>
         <name>qid_wikidata</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2569,11 +2656,11 @@ if (coord != null) {
       <field>
         <name>capital</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2582,10 +2669,10 @@ if (coord != null) {
         <name>superficie</name>
         <type>Number</type>
         <format>0.00</format>
-        <currency/>
+        <currency />
         <decimal>.</decimal>
-        <group/>
-        <nullif/>
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2594,10 +2681,10 @@ if (coord != null) {
         <name>lat</name>
         <type>Number</type>
         <format>0.00000</format>
-        <currency/>
+        <currency />
         <decimal>.</decimal>
-        <group/>
-        <nullif/>
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2606,17 +2693,17 @@ if (coord != null) {
         <name>lon</name>
         <type>Number</type>
         <format>0.00000</format>
-        <currency/>
+        <currency />
         <decimal>.</decimal>
-        <group/>
-        <nullif/>
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2632,13 +2719,13 @@ if (coord != null) {
   <step>
     <name>dim_tiempo.csv</name>
     <type>TextFileOutput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -2649,9 +2736,9 @@ if (coord != null) {
     <format>UNIX</format>
     <compression>None</compression>
     <encoding>UTF-8</encoding>
-    <endedLine/>
+    <endedLine />
     <fileNameInField>N</fileNameInField>
-    <fileNameField/>
+    <fileNameField />
     <create_parent_folder>Y</create_parent_folder>
     <file>
       <name>${DIR_SALIDA}/dim_tiempo</name>
@@ -2664,7 +2751,7 @@ if (coord != null) {
       <add_date>N</add_date>
       <add_time>N</add_time>
       <SpecifyFormat>N</SpecifyFormat>
-      <date_time_format/>
+      <date_time_format />
       <add_to_result_filenames>Y</add_to_result_filenames>
       <pad>N</pad>
       <fast_dump>N</fast_dump>
@@ -2675,10 +2762,10 @@ if (coord != null) {
         <name>id_tiempo</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2686,11 +2773,11 @@ if (coord != null) {
       <field>
         <name>nivel</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2699,10 +2786,10 @@ if (coord != null) {
         <name>anio</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2711,10 +2798,10 @@ if (coord != null) {
         <name>trimestre</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2723,10 +2810,10 @@ if (coord != null) {
         <name>mes</name>
         <type>Integer</type>
         <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2734,18 +2821,18 @@ if (coord != null) {
       <field>
         <name>etiqueta_periodo</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2761,13 +2848,13 @@ if (coord != null) {
   <step>
     <name>val_nuts_sin_gisco.csv</name>
     <type>TextFileOutput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -2778,9 +2865,9 @@ if (coord != null) {
     <format>UNIX</format>
     <compression>None</compression>
     <encoding>UTF-8</encoding>
-    <endedLine/>
+    <endedLine />
     <fileNameInField>N</fileNameInField>
-    <fileNameField/>
+    <fileNameField />
     <create_parent_folder>Y</create_parent_folder>
     <file>
       <name>${DIR_SALIDA}/validacion/val_nuts_sin_gisco</name>
@@ -2793,7 +2880,7 @@ if (coord != null) {
       <add_date>N</add_date>
       <add_time>N</add_time>
       <SpecifyFormat>N</SpecifyFormat>
-      <date_time_format/>
+      <date_time_format />
       <add_to_result_filenames>Y</add_to_result_filenames>
       <pad>N</pad>
       <fast_dump>N</fast_dump>
@@ -2803,11 +2890,11 @@ if (coord != null) {
       <field>
         <name>cod_ine</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2815,11 +2902,11 @@ if (coord != null) {
       <field>
         <name>nombre</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2827,11 +2914,11 @@ if (coord != null) {
       <field>
         <name>cod_iso</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
@@ -2839,18 +2926,18 @@ if (coord != null) {
       <field>
         <name>cod_nuts</name>
         <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
         <trim_type>both</trim_type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
     </fields>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2866,22 +2953,22 @@ if (coord != null) {
   <step>
     <name>¿Enero?</name>
     <type>FilterRows</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <send_true_to>Filas de año</send_true_to>
-    <send_false_to/>
+    <send_false_to />
     <compare>
       <condition>
         <negated>N</negated>
         <leftvalue>es_enero</leftvalue>
         <function>=</function>
-        <rightvalue/>
+        <rightvalue />
         <value>
           <name>constant</name>
           <type>String</type>
@@ -2889,12 +2976,12 @@ if (coord != null) {
           <length>-1</length>
           <precision>-1</precision>
           <isnull>N</isnull>
-          <mask/>
+          <mask />
         </value>
       </condition>
     </compare>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2910,16 +2997,16 @@ if (coord != null) {
   <step>
     <name>¿NUTS inexistente en GISCO?</name>
     <type>FilterRows</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <send_true_to>val_nuts_sin_gisco.csv</send_true_to>
-    <send_false_to/>
+    <send_false_to />
     <compare>
       <condition>
         <negated>N</negated>
@@ -2928,7 +3015,7 @@ if (coord != null) {
             <negated>N</negated>
             <leftvalue>nivel</leftvalue>
             <function>=</function>
-            <rightvalue/>
+            <rightvalue />
             <value>
               <name>constant</name>
               <type>String</type>
@@ -2936,7 +3023,7 @@ if (coord != null) {
               <length>-1</length>
               <precision>-1</precision>
               <isnull>N</isnull>
-              <mask/>
+              <mask />
             </value>
           </condition>
           <condition>
@@ -2944,13 +3031,13 @@ if (coord != null) {
             <operator>AND</operator>
             <leftvalue>nuts_gisco</leftvalue>
             <function>IS NULL</function>
-            <rightvalue/>
+            <rightvalue />
           </condition>
         </conditions>
       </condition>
     </compare>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2966,22 +3053,22 @@ if (coord != null) {
   <step>
     <name>¿Primer mes del trimestre?</name>
     <type>FilterRows</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <send_true_to>Filas de trimestre</send_true_to>
-    <send_false_to/>
+    <send_false_to />
     <compare>
       <condition>
         <negated>N</negated>
         <leftvalue>es_inicio_trimestre</leftvalue>
         <function>=</function>
-        <rightvalue/>
+        <rightvalue />
         <value>
           <name>constant</name>
           <type>String</type>
@@ -2989,12 +3076,12 @@ if (coord != null) {
           <length>-1</length>
           <precision>-1</precision>
           <isnull>N</isnull>
-          <mask/>
+          <mask />
         </value>
       </condition>
     </compare>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -3007,10 +3094,270 @@ if (coord != null) {
       <draw>Y</draw>
     </GUI>
   </step>
+  <step>
+    <name>dim_grupo_gasto (MySQL)</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>apd_mysql</connection>
+    <schema />
+    <table>dim_grupo_gasto</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_grupo</column_name>
+        <stream_name>id_grupo</stream_name>
+      </field>
+      <field>
+        <column_name>cod_grupo</column_name>
+        <stream_name>cod_grupo</stream_name>
+      </field>
+      <field>
+        <column_name>nombre_grupo</column_name>
+        <stream_name>nombre_grupo</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>420</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>dim_sector (MySQL)</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>apd_mysql</connection>
+    <schema />
+    <table>dim_sector</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_sector</column_name>
+        <stream_name>id_sector</stream_name>
+      </field>
+      <field>
+        <column_name>cod_sector</column_name>
+        <stream_name>cod_sector</stream_name>
+      </field>
+      <field>
+        <column_name>nombre_sector</column_name>
+        <stream_name>nombre_sector</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>240</xloc>
+      <yloc>520</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>dim_territorio (MySQL)</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>apd_mysql</connection>
+    <schema />
+    <table>dim_territorio</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_territorio</column_name>
+        <stream_name>id_territorio</stream_name>
+      </field>
+      <field>
+        <column_name>nombre</column_name>
+        <stream_name>nombre</stream_name>
+      </field>
+      <field>
+        <column_name>nivel</column_name>
+        <stream_name>nivel</stream_name>
+      </field>
+      <field>
+        <column_name>cod_ine</column_name>
+        <stream_name>cod_ine</stream_name>
+      </field>
+      <field>
+        <column_name>cod_iso</column_name>
+        <stream_name>cod_iso</stream_name>
+      </field>
+      <field>
+        <column_name>cod_nuts</column_name>
+        <stream_name>cod_nuts</stream_name>
+      </field>
+      <field>
+        <column_name>qid_wikidata</column_name>
+        <stream_name>qid_wikidata</stream_name>
+      </field>
+      <field>
+        <column_name>capital</column_name>
+        <stream_name>capital</stream_name>
+      </field>
+      <field>
+        <column_name>superficie</column_name>
+        <stream_name>superficie</stream_name>
+      </field>
+      <field>
+        <column_name>lat</column_name>
+        <stream_name>lat</stream_name>
+      </field>
+      <field>
+        <column_name>lon</column_name>
+        <stream_name>lon</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>780</xloc>
+      <yloc>690</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>dim_tiempo (MySQL)</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>apd_mysql</connection>
+    <schema />
+    <table>dim_tiempo</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_tiempo</column_name>
+        <stream_name>id_tiempo</stream_name>
+      </field>
+      <field>
+        <column_name>nivel</column_name>
+        <stream_name>nivel</stream_name>
+      </field>
+      <field>
+        <column_name>anio</column_name>
+        <stream_name>anio</stream_name>
+      </field>
+      <field>
+        <column_name>trimestre</column_name>
+        <stream_name>trimestre</stream_name>
+      </field>
+      <field>
+        <column_name>mes</column_name>
+        <stream_name>mes</stream_name>
+      </field>
+      <field>
+        <column_name>etiqueta_periodo</column_name>
+        <stream_name>etiqueta_periodo</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>1260</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
   <step_error_handling>
   </step_error_handling>
   <slave-step-copy-partition-distribution>
   </slave-step-copy-partition-distribution>
   <slave_transformation>N</slave_transformation>
-  <attributes/>
+  <attributes />
 </transformation>

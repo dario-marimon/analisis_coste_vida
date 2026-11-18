@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <job>
   <name>etl_completo</name>
   <description>ETL completo de la práctica de APD: comprueba las fuentes y ejecuta las 4 transformaciones en orden</description>
-  <extended_description/>
-  <job_version/>
+  <extended_description />
+  <job_version />
   <job_status>0</job_status>
   <directory>/</directory>
   <created_user>-</created_user>
@@ -22,14 +22,81 @@
       <description>Carpeta donde se escriben las tablas en CSV</description>
     </parameter>
   </parameters>
+  <connection>
+    <name>apd_mysql</name>
+    <server>${APD_DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${APD_DB_NAME}</database>
+    <port>${APD_DB_PORT}</port>
+    <username>${APD_DB_USER}</username>
+    <password>${APD_DB_PASSWORD}</password>
+    <servername />
+    <data_tablespace />
+    <index_tablespace />
+    <attributes>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useSSL</code>
+        <attribute>false</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.rewriteBatchedStatements</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>${APD_DB_PORT}</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>STREAM_RESULTS</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
   <slaveservers>
   </slaveservers>
   <pass_batchid>N</pass_batchid>
-  <shared_objects_file/>
+  <shared_objects_file />
   <entries>
     <entry>
       <name>START</name>
-      <description></description>
+      <description />
       <type>SPECIAL</type>
       <start>Y</start>
       <dummy>N</dummy>
@@ -51,7 +118,7 @@
       <name>¿Están las fuentes?</name>
       <description>Comprueba que están los 5 ficheros de data/raw (si falta alguno, ejecutar descargar_datos.py)</description>
       <type>FILES_EXIST</type>
-      <filename/>
+      <filename />
       <fields>
         <field>
           <name>${DIR_RAW}/ine/76136_ipc_b2025_indices_ccaa_grupos_mensual.csv</name>
@@ -76,61 +143,51 @@
       <yloc>160</yloc>
     </entry>
     <entry>
-      <name>01 Dimensiones</name>
-      <description></description>
-      <type>TRANS</type>
-      <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/01_dimensiones.ktr</filename>
-      <transname/>
-      <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
-      <exec_per_row>N</exec_per_row>
-      <clear_rows>N</clear_rows>
-      <clear_files>N</clear_files>
-      <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
-      <add_date>N</add_date>
-      <add_time>N</add_time>
-      <loglevel>Basic</loglevel>
-      <cluster>N</cluster>
-      <slave_server_name/>
-      <set_append_logfile>N</set_append_logfile>
-      <wait_until_finished>Y</wait_until_finished>
-      <follow_abort_remote>N</follow_abort_remote>
-      <create_parent_folder>N</create_parent_folder>
-      <logging_remote_work>N</logging_remote_work>
-      <parameters>
-        <pass_all_parameters>Y</pass_all_parameters>
-      </parameters>
+      <name>Vaciar tablas del almacén</name>
+      <description />
+      <type>SQL</type>
+      <attributes />
+      <sql>DELETE FROM hecho_precios;
+DELETE FROM hecho_coste_laboral;
+DELETE FROM hecho_gasto_hogares;
+DELETE FROM dim_tiempo;
+DELETE FROM dim_territorio;
+DELETE FROM dim_grupo_gasto;
+DELETE FROM dim_sector;
+</sql>
+      <useVariableSubstitution>F</useVariableSubstitution>
+      <sqlfromfile>F</sqlfromfile>
+      <sqlfilename />
+      <sendOneStatement>F</sendOneStatement>
+      <connection>apd_mysql</connection>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
       <xloc>400</xloc>
       <yloc>160</yloc>
+      <attributes_kjc />
     </entry>
     <entry>
-      <name>02 Hecho precios</name>
-      <description></description>
+      <name>01 Dimensiones</name>
+      <description />
       <type>TRANS</type>
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/02_hecho_precios.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/01_dimensiones.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -146,26 +203,26 @@
       <yloc>160</yloc>
     </entry>
     <entry>
-      <name>03 Hecho coste laboral</name>
-      <description></description>
+      <name>02 Hecho precios</name>
+      <description />
       <type>TRANS</type>
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/03_hecho_coste_laboral.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/02_hecho_precios.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -181,26 +238,26 @@
       <yloc>160</yloc>
     </entry>
     <entry>
-      <name>04 Hecho gasto hogares</name>
-      <description></description>
+      <name>03 Hecho coste laboral</name>
+      <description />
       <type>TRANS</type>
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/04_hecho_gasto_hogares.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/03_hecho_coste_laboral.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -216,9 +273,34 @@
       <yloc>160</yloc>
     </entry>
     <entry>
-      <name>ETL correcto</name>
-      <description></description>
-      <type>SUCCESS</type>
+      <name>04 Hecho gasto hogares</name>
+      <description />
+      <type>TRANS</type>
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/04_hecho_gasto_hogares.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
@@ -226,14 +308,24 @@
       <yloc>160</yloc>
     </entry>
     <entry>
+      <name>ETL correcto</name>
+      <description />
+      <type>SUCCESS</type>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1300</xloc>
+      <yloc>160</yloc>
+    </entry>
+    <entry>
       <name>Faltan fuentes o ha fallado un paso</name>
-      <description></description>
+      <description />
       <type>ABORT</type>
       <message>ETL detenido: falta alguna fuente en DIR_RAW o ha fallado una transformación</message>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>580</xloc>
+      <xloc>670</xloc>
       <yloc>320</yloc>
     </entry>
   </entries>
@@ -249,7 +341,7 @@
     </hop>
     <hop>
       <from>¿Están las fuentes?</from>
-      <to>01 Dimensiones</to>
+      <to>Vaciar tablas del almacén</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -337,14 +429,34 @@
       <evaluation>N</evaluation>
       <unconditional>N</unconditional>
     </hop>
+    <hop>
+      <from>Vaciar tablas del almacén</from>
+      <to>01 Dimensiones</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Vaciar tablas del almacén</from>
+      <to>Faltan fuentes o ha fallado un paso</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
   </hops>
   <notepads>
     <notepad>
-      <note>ETL de la práctica de APD. Comprueba que están las fuentes y ejecuta en orden las dimensiones y los tres hechos.&#xa;Las dimensiones van primero porque los hechos buscan en ellas sus claves. Si algo falla, el job se detiene (rama roja).</note>
+      <note>ETL de la práctica de APD. Comprueba que están las fuentes, vacía las tablas de MySQL y ejecuta en orden las dimensiones y los tres hechos.
+Cada tabla se guarda en CSV (data/processed) y se carga en MySQL (conexión apd_mysql, con las credenciales en ~/.kettle/kettle.properties).
+Las dimensiones van primero porque los hechos buscan en ellas sus claves. Si algo falla, el job se detiene (rama roja).</note>
       <xloc>40</xloc>
       <yloc>40</yloc>
-      <width>760</width>
-      <heigth>40</heigth>
+      <width>940</width>
+      <heigth>55</heigth>
       <fontname>Sans</fontname>
       <fontsize>9</fontsize>
       <fontbold>N</fontbold>
