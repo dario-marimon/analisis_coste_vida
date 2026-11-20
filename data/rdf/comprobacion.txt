@@ -1,0 +1,102 @@
+1. Carga del fichero
+  [OK] coste_vida.ttl cargado: 110045 tripletas
+
+2. Instancias por clase frente a los CSV
+  Clase                    Tripletas     CSV
+  Observation                  13665   13665
+  PropertyValue                   94       -
+  AdministrativeArea              19      19
+  GeoCoordinates                  19       -
+  DefinedTerm                     18      18
+  StatisticalVariable              4       4
+  Dataset                          2       2
+  DefinedTermSet                   2       2
+  GovernmentOrganization           1       1
+  Country                          1       1
+  [OK] Country: 1 (esperado 1)
+  [OK] AdministrativeArea: 19 (esperado 19)
+  [OK] DefinedTermSet: 2 (esperado 2)
+  [OK] DefinedTerm: 18 (esperado 18)
+  [OK] StatisticalVariable: 4 (esperado 4)
+  [OK] Dataset: 2 (esperado 2)
+  [OK] GovernmentOrganization: 1 (esperado 1)
+  [OK] Observation: 13665 (esperado 13665)
+  [OK] no hay clases inesperadas 
+
+3. Propiedades usadas
+  rdf:type                         13825
+  schema:value                     13759
+  schema:unitCode                  13684
+  schema:variableMeasured          13669
+  schema:observationAbout          13665
+  schema:valueReference            13665
+  schema:observationDate           13665
+  schema:observationPeriod         13665
+  schema:propertyID                   94
+  schema:name                         84
+  schema:identifier                   58
+  schema:additionalProperty           37
+  schema:sameAs                       20
+  schema:geo                          19
+  schema:longitude                    19
+  schema:containedInPlace             19
+  schema:latitude                     19
+  schema:hasDefinedTerm               18
+  schema:inDefinedTermSet             18
+  schema:termCode                     18
+  schema:description                   8
+  schema:measurementTechnique          4
+  schema:statType                      4
+  schema:url                           3
+  schema:creator                       2
+  schema:spatialCoverage               2
+  schema:temporalCoverage              2
+  [OK] 27 propiedades, todas de schema.org (salvo rdf:type) 
+
+4. Conformidad con schema.org
+  [OK] las 10 clases existen en schema.org 
+  [OK] las 26 propiedades existen en schema.org 
+  [OK] cada propiedad se usa en una clase de su dominio 
+
+5. Enlace con Wikidata
+  [OK] 20 de 20 territorios con sameAs a Wikidata
+
+6. Observaciones completas
+  [OK] todas tienen exactamente un observationAbout (0 mal)
+  [OK] todas tienen exactamente un variableMeasured (0 mal)
+  [OK] todas tienen exactamente un valueReference (0 mal)
+  [OK] todas tienen exactamente un observationDate (0 mal)
+  [OK] todas tienen exactamente un observationPeriod (0 mal)
+  [OK] todas tienen exactamente un value (0 mal)
+  [OK] todas tienen exactamente un unitCode (0 mal)
+  [OK] todas apuntan a un territorio descrito (0 sin él)
+
+7. Valores frente a los CSV
+  [OK] gasto_medio_hogar: suma 12047399.00 = 12047399.00 en el CSV
+  [OK] gasto_medio_persona: suma 4787971.38 = 4787971.38 en el CSV
+  [OK] pct_gasto: suma 39980.54 = 39980.54 en el CSV
+  [OK] coste_salarial_total: suma 10419340.03 = 10419340.03 en el CSV
+
+8. Consulta de ejemplo: gasto medio por hogar en 2025, por comunidad
+  Comunidad de Madrid            41,963.84 €   http://www.wikidata.org/entity/Q5756
+  País Vasco                     38,835.25 €   http://www.wikidata.org/entity/Q3995
+  Cataluña                       38,184.81 €   http://www.wikidata.org/entity/Q5705
+  Illes Balears                  37,812.25 €   http://www.wikidata.org/entity/Q107356467
+  Comunidad Foral de Navarra     35,322.99 €   http://www.wikidata.org/entity/Q4018
+  Cantabria                      35,243.08 €   http://www.wikidata.org/entity/Q3946
+  Melilla                        35,168.75 €   http://www.wikidata.org/entity/Q5831
+  España                         35,100.71 €   http://www.wikidata.org/entity/Q29
+  Aragón                         35,024.47 €   http://www.wikidata.org/entity/Q4040
+  Ceuta                          33,978.76 €   http://www.wikidata.org/entity/Q5823
+  La Rioja                       33,950.21 €   http://www.wikidata.org/entity/Q5727
+  Comunitat Valenciana           33,948.63 €   http://www.wikidata.org/entity/Q5720
+  Región de Murcia               33,710.81 €   http://www.wikidata.org/entity/Q5772
+  Galicia                        33,111.25 €   http://www.wikidata.org/entity/Q3908
+  Canarias                       32,921.01 €   http://www.wikidata.org/entity/Q5813
+  Castilla y León                31,633.37 €   http://www.wikidata.org/entity/Q5739
+  Castilla-La Mancha             31,551.00 €   http://www.wikidata.org/entity/Q5748
+  Principado de Asturias         31,381.84 €   http://www.wikidata.org/entity/Q3934
+  Andalucía                      30,826.97 €   http://www.wikidata.org/entity/Q5783
+  Extremadura                    28,938.63 €   http://www.wikidata.org/entity/Q5777
+
+Todas las comprobaciones son correctas.

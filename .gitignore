@@ -1,6 +1,9 @@
 # Credenciales (plantilla en warehouse/.env.example)
 .env
 
+# Entorno virtual de Python (se crea con requirements.txt)
+.venv/
+
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
