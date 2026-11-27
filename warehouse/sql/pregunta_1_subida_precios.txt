@@ -1,0 +1,64 @@
++----------------------------+--------+-----------+--------------------------------------------------------+------------+
+| territorio                 | puesto | cod_grupo | nombre_grupo                                           | subida_pct |
++----------------------------+--------+-----------+--------------------------------------------------------+------------+
+| Total Nacional             |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       37.9 |
+| Total Nacional             |      2 | 11        | Restaurantes y servicios de alojamiento                |       26.8 |
+| Total Nacional             |      3 | 12        | Seguros y servicios financieros                        |       21.8 |
+| Andalucía                  |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       38.1 |
+| Andalucía                  |      2 | 11        | Restaurantes y servicios de alojamiento                |       28.4 |
+| Andalucía                  |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       23.2 |
+| Aragón                     |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       38.6 |
+| Aragón                     |      2 | 11        | Restaurantes y servicios de alojamiento                |       25.4 |
+| Aragón                     |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       24.0 |
+| Canarias                   |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       39.4 |
+| Canarias                   |      2 | 11        | Restaurantes y servicios de alojamiento                |       28.8 |
+| Canarias                   |      3 | 12        | Seguros y servicios financieros                        |       20.3 |
+| Cantabria                  |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       37.2 |
+| Cantabria                  |      2 | 11        | Restaurantes y servicios de alojamiento                |       27.4 |
+| Cantabria                  |      3 | 02        | Bebidas alcohólicas, tabaco y estupefacientes          |       24.0 |
+| Castilla y León            |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       39.9 |
+| Castilla y León            |      2 | 11        | Restaurantes y servicios de alojamiento                |       27.1 |
+| Castilla y León            |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       22.9 |
+| Castilla-La Mancha         |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       39.4 |
+| Castilla-La Mancha         |      2 | 11        | Restaurantes y servicios de alojamiento                |       28.5 |
+| Castilla-La Mancha         |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       25.1 |
+| Cataluña                   |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       34.9 |
+| Cataluña                   |      2 | 12        | Seguros y servicios financieros                        |       25.5 |
+| Cataluña                   |      3 | 11        | Restaurantes y servicios de alojamiento                |       23.6 |
+| Ceuta                      |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       40.5 |
+| Ceuta                      |      2 | 02        | Bebidas alcohólicas, tabaco y estupefacientes          |       26.0 |
+| Ceuta                      |      3 | 12        | Seguros y servicios financieros                        |       22.3 |
+| Comunidad de Madrid        |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       38.6 |
+| Comunidad de Madrid        |      2 | 11        | Restaurantes y servicios de alojamiento                |       26.2 |
+| Comunidad de Madrid        |      3 | 12        | Seguros y servicios financieros                        |       22.4 |
+| Comunidad Foral de Navarra |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       40.1 |
+| Comunidad Foral de Navarra |      2 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       24.5 |
+| Comunidad Foral de Navarra |      3 | 12        | Seguros y servicios financieros                        |       24.1 |
+| Comunitat Valenciana       |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       37.7 |
+| Comunitat Valenciana       |      2 | 11        | Restaurantes y servicios de alojamiento                |       28.3 |
+| Comunitat Valenciana       |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       23.7 |
+| Extremadura                |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       40.2 |
+| Extremadura                |      2 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       25.8 |
+| Extremadura                |      3 | 11        | Restaurantes y servicios de alojamiento                |       24.7 |
+| Galicia                    |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       37.8 |
+| Galicia                    |      2 | 11        | Restaurantes y servicios de alojamiento                |       30.7 |
+| Galicia                    |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       23.3 |
+| Illes Balears              |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       38.0 |
+| Illes Balears              |      2 | 11        | Restaurantes y servicios de alojamiento                |       29.1 |
+| Illes Balears              |      3 | 12        | Seguros y servicios financieros                        |       23.0 |
+| La Rioja                   |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       35.0 |
+| La Rioja                   |      2 | 11        | Restaurantes y servicios de alojamiento                |       27.1 |
+| La Rioja                   |      3 | 12        | Seguros y servicios financieros                        |       22.0 |
+| Melilla                    |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       43.7 |
+| Melilla                    |      2 | 02        | Bebidas alcohólicas, tabaco y estupefacientes          |       28.6 |
+| Melilla                    |      3 | 11        | Restaurantes y servicios de alojamiento                |       28.1 |
+| País Vasco                 |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       40.0 |
+| País Vasco                 |      2 | 11        | Restaurantes y servicios de alojamiento                |       25.3 |
+| País Vasco                 |      3 | 12        | Seguros y servicios financieros                        |       22.7 |
+| Principado de Asturias     |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       37.7 |
+| Principado de Asturias     |      2 | 11        | Restaurantes y servicios de alojamiento                |       27.3 |
+| Principado de Asturias     |      3 | 04        | Vivienda, agua, electricidad, gas y otros combustibles |       23.3 |
+| Región de Murcia           |      1 | 01        | Alimentos y bebidas no alcohólicas                     |       37.0 |
+| Región de Murcia           |      2 | 11        | Restaurantes y servicios de alojamiento                |       25.9 |
+| Región de Murcia           |      3 | 02        | Bebidas alcohólicas, tabaco y estupefacientes          |       23.6 |
++----------------------------+--------+-----------+--------------------------------------------------------+------------+

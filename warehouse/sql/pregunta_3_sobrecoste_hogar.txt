@@ -1,0 +1,22 @@
++--------+----------------------------+----------------------+---------------------+----------------+--------------------------------------------------------+-----------+--------------------------+
+| puesto | territorio                 | gasto_hogar_2019_eur | sobrecoste_eur_anio | sobrecoste_pct | grupo_que_mas_aporta                                   | grupo_eur | grupo_pct_del_sobrecoste |
++--------+----------------------------+----------------------+---------------------+----------------+--------------------------------------------------------+-----------+--------------------------+
+|      1 | Comunidad Foral de Navarra |                33910 |                7479 |           22.1 | Vivienda, agua, electricidad, gas y otros combustibles |      2440 |                     32.6 |
+|      2 | País Vasco                 |                34423 |                7338 |           21.3 | Vivienda, agua, electricidad, gas y otros combustibles |      2489 |                     33.9 |
+|      3 | Illes Balears              |                33126 |                7149 |           21.6 | Vivienda, agua, electricidad, gas y otros combustibles |      2220 |                     31.1 |
+|      4 | Comunidad de Madrid        |                35798 |                6690 |           18.7 | Vivienda, agua, electricidad, gas y otros combustibles |      2115 |                     31.6 |
+|      5 | Aragón                     |                30716 |                6639 |           21.6 | Vivienda, agua, electricidad, gas y otros combustibles |      2253 |                     33.9 |
+|      6 | Cataluña                   |                32916 |                6416 |           19.5 | Vivienda, agua, electricidad, gas y otros combustibles |      2074 |                     32.3 |
+|      7 | Comunitat Valenciana       |                29444 |                6361 |           21.6 | Vivienda, agua, electricidad, gas y otros combustibles |      2056 |                     32.3 |
+|      8 | Total Nacional             |                30243 |                6251 |           20.7 | Vivienda, agua, electricidad, gas y otros combustibles |      2011 |                     32.2 |
+|      9 | La Rioja                   |                29149 |                6042 |           20.7 | Vivienda, agua, electricidad, gas y otros combustibles |      1900 |                     31.4 |
+|     10 | Castilla-La Mancha         |                26552 |                5969 |           22.5 | Vivienda, agua, electricidad, gas y otros combustibles |      2043 |                     34.2 |
+|     11 | Cantabria                  |                29521 |                5963 |           20.2 | Vivienda, agua, electricidad, gas y otros combustibles |      1906 |                     32.0 |
+|     12 | Región de Murcia           |                29746 |                5921 |           19.9 | Alimentos y bebidas no alcohólicas                     |      1689 |                     28.5 |
+|     13 | Andalucía                  |                27533 |                5911 |           21.5 | Vivienda, agua, electricidad, gas y otros combustibles |      1889 |                     32.0 |
+|     14 | Galicia                    |                26846 |                5906 |           22.0 | Vivienda, agua, electricidad, gas y otros combustibles |      1871 |                     31.7 |
+|     15 | Principado de Asturias     |                27367 |                5898 |           21.6 | Vivienda, agua, electricidad, gas y otros combustibles |      1974 |                     33.5 |
+|     16 | Castilla y León            |                27234 |                5871 |           21.6 | Vivienda, agua, electricidad, gas y otros combustibles |      1927 |                     32.8 |
+|     17 | Canarias                   |                25390 |                5215 |           20.5 | Alimentos y bebidas no alcohólicas                     |      1635 |                     31.4 |
+|     18 | Extremadura                |                23182 |                5003 |           21.6 | Vivienda, agua, electricidad, gas y otros combustibles |      1857 |                     37.1 |
++--------+----------------------------+----------------------+---------------------+----------------+--------------------------------------------------------+-----------+--------------------------+
