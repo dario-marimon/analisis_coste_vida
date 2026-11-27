@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coste de la vida por comunidad autónoma, 2019-2025</title>
+<script src="https://unpkg.com/deck.gl@9.4.2/dist.min.js"></script>
+<style>
+  :root {
+    --tinta: #191919;
+    --tinta-suave: #5f6368;
+    --tinta-tenue: #8a8f96;
+    --borde: rgba(25, 25, 25, .08);
+    --panel: rgba(255, 255, 255, .82);
+    --letra: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: var(--letra);
+    color: var(--tinta);
+    background:
+      radial-gradient(1200px 800px at 42% 46%, #fbfcfd 0%, #eef1f4 55%, #e2e6eb 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  #mapa { position: absolute; inset: 0; }
+  .tarjeta {
+    position: absolute;
+    background: var(--panel);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px -8px rgba(16, 24, 40, .12);
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  #cabecera { top: 24px; left: 24px; width: min(460px, calc(100% - 300px)); padding: 18px 22px 16px; }
+  .antetitulo {
+    font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--tinta-tenue); margin: 0 0 8px;
+  }
+  h1 { font-size: 21px; line-height: 1.25; font-weight: 650; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+
+  #leyenda { left: 24px; bottom: 24px; width: 340px; padding: 14px 16px 12px; }
+  #leyenda p { margin: 0; }
+  .leyenda-titulo { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+  #degradado { height: 10px; border-radius: 5px; margin: 6px 0 4px; }
+  .extremos { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+
+  #tiempo {
+    left: 50%; bottom: 24px; transform: translateX(-50%); width: min(460px, calc(100% - 680px));
+    min-width: 340px; padding: 12px 18px 10px; display: flex; align-items: center; gap: 16px;
+  }
+  #reproducir {
+    width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--tinta); color: white; display: grid; place-items: center;
+    transition: transform .15s ease, background .15s ease;
+  }
+  #reproducir:hover { background: #333; }
+  #reproducir:active { transform: scale(.94); }
+  #reproducir svg { width: 16px; height: 16px; }
+  .deslizador { flex: 1; }
+  #anio-grande { font-size: 30px; font-weight: 700; letter-spacing: -.02em; width: 74px; text-align: right; }
+  input[type=range] { width: 100%; -webkit-appearance: none; appearance: none; background: transparent; margin: 6px 0 2px; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--tinta) var(--progreso, 100%), #d5d9de var(--progreso, 100%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: white; border: 2px solid var(--tinta); margin-top: -7px; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #d5d9de; }
+  input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--tinta); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: white; border: 2px solid var(--tinta); }
+  .anios { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--tinta-tenue); padding: 0 2px; }
+  .anios span { cursor: pointer; }
+  .anios span.activo { color: var(--tinta); font-weight: 600; }
+
+  #panel { top: 84px; right: 24px; width: 320px; padding: 18px 20px 14px; }
+  #panel[hidden] { display: none; }
+  .detalle-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  #detalle-nombre { font-size: 17px; font-weight: 650; margin: 0; }
+  #volver { font-size: 22px; line-height: 1; color: var(--tinta-tenue); background: none; border: 0; padding: 0 2px; cursor: pointer; }
+  #volver:hover { color: var(--tinta); }
+  #detalle-cifra { font-size: 38px; font-weight: 700; letter-spacing: -.025em; margin: 8px 0 0; line-height: 1.05; }
+  #detalle-cifra-texto { font-size: 13px; color: var(--tinta-suave); margin: 4px 0 14px; }
+  .datos { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; font-size: 13px; margin: 0 0 16px; }
+  .datos dt { color: var(--tinta-suave); }
+  .datos dd { margin: 0; text-align: right; font-weight: 600; }
+  .chip { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .barra { display: grid; grid-template-columns: 140px 1fr 64px; align-items: center; gap: 8px; font-size: 12.5px; height: 22px; }
+  .barra-nombre { color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barra-pista { height: 8px; position: relative; }
+  .barra-relleno { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 0 4px 4px 0; background: #50565e; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .barra-relleno.negativo { background: #b9bec5; }
+  .barra-valor { white-space: nowrap; text-align: right; font-weight: 600; }
+
+  #controles { position: absolute; top: 24px; right: 24px; display: flex; gap: 8px; }
+  #controles button {
+    font: inherit; font-size: 12.5px; font-weight: 600; color: var(--tinta); cursor: pointer;
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--borde);
+    background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 6px 18px -6px rgba(16, 24, 40, .14); transition: background .15s ease, transform .15s ease;
+  }
+  #controles button:hover { background: white; }
+  #controles button:active { transform: scale(.97); }
+  #controles button[aria-pressed=true] { background: var(--tinta); color: white; }
+
+  #pie { position: absolute; right: 24px; bottom: 26px; font-size: 11.5px; color: var(--tinta-tenue); text-align: right; line-height: 1.5; max-width: 360px; }
+
+  .deck-tooltip { font-family: var(--letra) !important; }
+
+  body.captura #tiempo, body.captura #controles, body.captura #volver { display: none; }
+
+  @media (max-width: 1100px) {
+    #pie { display: none; }
+    #tiempo { width: calc(100% - 342px); min-width: 0; left: auto; right: 24px; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+
+<header id="cabecera" class="tarjeta">
+  <p class="antetitulo">Coste de la vida por comunidad autónoma</p>
+  <h1 id="titulo"></h1>
+</header>
+
+<section id="leyenda" class="tarjeta" aria-label="Leyenda">
+  <p class="leyenda-titulo">Altura: euros de más al año frente a 2019</p>
+  <p class="leyenda-titulo" style="margin-top:12px">Color: poder adquisitivo del salario</p>
+  <div id="degradado"></div>
+  <div class="extremos num"><span style="color:#a8282b">−10 % pierde</span><span style="color:var(--tinta-suave)">0</span><span style="color:#1757ac">gana +10 %</span></div>
+</section>
+
+<section id="tiempo" class="tarjeta" aria-label="Año">
+  <button id="reproducir" aria-label="Reproducir la evolución"></button>
+  <div class="deslizador">
+    <input id="anio" type="range" step="1" aria-label="Año">
+    <div class="anios num" id="anios"></div>
+  </div>
+  <div id="anio-grande" class="num"></div>
+</section>
+
+<aside id="panel" class="tarjeta" hidden>
+  <div class="detalle-cabeza">
+    <h2 id="detalle-nombre"></h2>
+    <button id="volver" aria-label="Cerrar">&times;</button>
+  </div>
+  <p id="detalle-cifra" class="num"></p>
+  <p id="detalle-cifra-texto"></p>
+  <dl class="datos num" id="detalle-datos"></dl>
+  <div id="barras"></div>
+</aside>
+
+<nav id="controles" aria-label="Vista">
+  <button id="vista-3d" aria-pressed="true">Vista 3D</button>
+  <button id="vista-plana" aria-pressed="false">Vista cenital</button>
+  <button id="girar" aria-pressed="false">Girar</button>
+</nav>
+
+<p id="pie">Fuente: INE (IPC, ETCL y EPF 2019) y GISCO. Ceuta y Melilla, sin datos.</p>
+
+<script>
+const DATOS = __DATOS__;
+
+const CAPTURA = location.search.includes("captura");
+const SIN_MOVIMIENTO = CAPTURA || matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (CAPTURA) document.body.classList.add("captura");
+
+const ANIOS = [];
+for (let a = DATOS.inicio; a <= DATOS.fin; a++) ANIOS.push(a);
+const METROS_POR_EURO = 13;
+const ZOCALO = 6000;
+const LIMITE = 0.10;
+
+const PARADAS = [
+  [-1.0, [168, 40, 43]],
+  [-0.6, [224, 88, 79]],
+  [-0.3, [242, 165, 155]],
+  [0.0, [233, 233, 233]],
+  [0.3, [169, 205, 245]],
+  [0.6, [81, 156, 237]],
+  [1.0, [23, 87, 172]],
+];
+
+function colorPoder(poder) {
+  if (poder == null) return [207, 211, 216];
+  const t = Math.max(-1, Math.min(1, poder / LIMITE));
+  for (let i = 1; i < PARADAS.length; i++) {
+    const [t1, c1] = PARADAS[i];
+    const [t0, c0] = PARADAS[i - 1];
+    if (t <= t1) {
+      const f = (t - t0) / (t1 - t0);
+      return c0.map((v, k) => Math.round(v + (c1[k] - v) * f));
+    }
+  }
+  return PARADAS[PARADAS.length - 1][1];
+}
+const css = c => `rgb(${c.join(",")})`;
+
+const euros = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
+const dec = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const conSigno = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + (d ? dec.format(Math.abs(v)) : euros.format(Math.abs(v)));
+const pct = v => conSigno(v * 100) + " %";
+const eur = v => conSigno(v, 0) + " €";
+
+const comunidades = DATOS.comunidades.map((c, i) => ({ ...c, indice: i }));
+const poligonos = comunidades.flatMap(c => c.forma.map(p => ({ c, p })));
+const vecinos = DATOS.vecinos.flatMap(f => f);
+
+const canarias = comunidades.find(c => c.nuts === "ES70").forma.flat(2);
+const xs = canarias.map(p => p[0]), ys = canarias.map(p => p[1]);
+const marco = [[Math.min(...xs) - .35, Math.min(...ys) - .3], [Math.max(...xs) + .35, Math.min(...ys) - .3],
+               [Math.max(...xs) + .35, Math.max(...ys) + .3], [Math.min(...xs) - .35, Math.max(...ys) + .3],
+               [Math.min(...xs) - .35, Math.min(...ys) - .3]];
+
+let anio = SIN_MOVIMIENTO ? DATOS.fin : DATOS.inicio;
+let elegido = null;
+let resaltado = null;
+let girando = false;
+let reproduciendo = false;
+
+const dato = c => c.datos ? c.datos[anio] : null;
+const altura = c => c.datos ? ZOCALO + Math.max(0, dato(c).sobrecoste) * METROS_POR_EURO : ZOCALO * .5;
+
+const VISTA_3D = { longitude: -4.3, latitude: 38.0, zoom: 5.5, pitch: 48, bearing: -10 };
+const VISTA_PLANA = { longitude: -4.2, latitude: 37.4, zoom: 5.6, pitch: 0, bearing: 0 };
+const VISTA_INICIO = { longitude: -4.2, latitude: 38.2, zoom: 5.0, pitch: 0, bearing: 0 };
+let vista = { ...(SIN_MOVIMIENTO ? VISTA_3D : VISTA_INICIO), maxPitch: 70, minZoom: 4, maxZoom: 9 };
+
+const luz = new deck.LightingEffect({
+  ambiente: new deck.AmbientLight({ color: [255, 255, 255], intensity: .85 }),
+  sol: new deck.DirectionalLight({ color: [255, 250, 240], intensity: 1.05, direction: [-3, -5, -8] }),
+  relleno: new deck.DirectionalLight({ color: [220, 230, 255], intensity: .3, direction: [4, 3, -2] }),
+});
+
+const MATERIAL = { ambient: .55, diffuse: .6, shininess: 32, specularColor: [40, 40, 40] };
+
+function capas() {
+  return [
+    new deck.SolidPolygonLayer({
+      id: "vecinos",
+      data: vecinos,
+      getPolygon: d => d,
+      getFillColor: [221, 225, 230],
+      material: MATERIAL,
+    }),
+    new deck.PathLayer({
+      id: "marco-canarias",
+      data: [marco],
+      getPath: d => d,
+      getColor: [150, 156, 164],
+      getWidth: 1.2,
+      widthUnits: "pixels",
+      getDashArray: [4, 3],
+    }),
+    new deck.SolidPolygonLayer({
+      id: "comunidades",
+      data: poligonos,
+      getPolygon: d => d.p,
+      extruded: true,
+      getElevation: d => altura(d.c),
+      getFillColor: d => colorPoder(dato(d.c)?.poder),
+      material: MATERIAL,
+      pickable: true,
+      autoHighlight: false,
+      updateTriggers: {
+        getElevation: anio,
+        getFillColor: [anio, resaltado, elegido],
+      },
+      transitions: SIN_MOVIMIENTO ? {} : {
+        getElevation: { duration: 750, easing: t => 1 - Math.pow(1 - t, 3) },
+        getFillColor: { duration: 750 },
+      },
+    }),
+    new deck.SolidPolygonLayer({
+      id: "foco",
+      data: poligonos.filter(d => d.c === elegido || d.c === resaltado),
+      getPolygon: d => d.p,
+      extruded: true,
+      getElevation: d => altura(d.c) + 400,
+      getFillColor: [255, 255, 255, 60],
+      material: false,
+      updateTriggers: { getElevation: anio },
+    }),
+    new deck.TextLayer({
+      id: "nombres",
+      data: comunidades.filter(c => c.datos),
+      getPosition: c => [...c.centro, altura(c) + 4000],
+      getText: c => c.corto,
+      getSize: 12.5,
+      getColor: [25, 25, 25],
+      fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+      fontWeight: 600,
+      characterSet: "auto",
+      fontSettings: { sdf: true, fontSize: 64, buffer: 6, radius: 12 },
+      outlineWidth: 4,
+      outlineColor: [255, 255, 255, 230],
+      billboard: true,
+      getTextAnchor: "middle",
+      getAlignmentBaseline: "bottom",
+      updateTriggers: { getPosition: anio },
+      transitions: SIN_MOVIMIENTO ? {} : { getPosition: { duration: 750, easing: t => 1 - Math.pow(1 - t, 3) } },
+      parameters: { depthCompare: "always" },
+    }),
+  ];
+}
+
+function tooltip({ object }) {
+  if (!object || !object.c) return null;
+  const c = object.c, d = dato(c);
+  const estilo = {
+    background: "rgba(255,255,255,.96)", color: "#191919", borderRadius: "12px", padding: "12px 14px",
+    boxShadow: "0 10px 30px -6px rgba(16,24,40,.25)", border: "1px solid rgba(25,25,25,.08)",
+    fontSize: "12.5px", lineHeight: "1.5", maxWidth: "280px",
+  };
+  if (!d) return { html: `<b style="font-size:14px">${c.nombre}</b><br><span style="color:#5f6368">Sin datos de salarios ni de gasto completo</span>`, style: estilo };
+  const top = d.grupos.slice(0, 2).map(g => `${g[0]} (${eur(g[1])})`).join(" y ");
+  return {
+    html: `<b style="font-size:14px">${c.nombre}</b> <span style="color:#8a8f96">${anio}</span><br>
+      <span style="color:#5f6368">Sobrecoste del hogar medio</span> <b>${eur(d.sobrecoste)}/año</b><br>
+      <span style="color:#5f6368">Poder adquisitivo</span> <b><span class="chip" style="background:${css(colorPoder(d.poder))}"></span>${pct(d.poder)}</b><br>
+      <span style="color:#5f6368">Lo que más pesa:</span> ${top}`,
+    style: estilo,
+  };
+}
+
+const el = document.getElementById("mapa");
+const mapa = new deck.Deck({
+  parent: el,
+  initialViewState: vista,
+  controller: { dragRotate: true, touchRotate: true, inertia: 300 },
+  effects: [luz],
+  layers: capas(),
+  getTooltip: info => elegido ? null : tooltip(info),
+  getCursor: ({ isHovering, isDragging }) => isDragging ? "grabbing" : isHovering ? "pointer" : "grab",
+  onViewStateChange: ({ viewState, interactionState }) => {
+    vista = viewState;
+    if (girando && (interactionState?.isDragging || interactionState?.isZooming)) alternarGiro(false);
+    return viewState;
+  },
+  onHover: ({ object }) => marcar(object?.c ?? null),
+  onClick: ({ object }) => elegir(object?.c?.datos ? object.c : null),
+});
+
+function volarA(destino, duracion = 1400) {
+  mapa.setProps({
+    initialViewState: {
+      ...vista, ...destino,
+      transitionDuration: SIN_MOVIMIENTO ? 0 : duracion,
+      transitionInterpolator: new deck.FlyToInterpolator({ curve: 1.2 }),
+    },
+  });
+}
+
+function redibujar() {
+  mapa.setProps({ layers: capas() });
+}
+
+function marcar(c) {
+  if (c === resaltado) return;
+  resaltado = c;
+  redibujar();
+}
+
+function elegir(c) {
+  elegido = c === elegido ? null : c;
+  pintarPanel();
+  redibujar();
+  if (elegido) volarA({ longitude: elegido.centro[0], latitude: elegido.centro[1] - 1.1, zoom: 6.1, pitch: 52 });
+  else volarA(VISTA_3D);
+}
+
+function titulo() {
+  const e = DATOS.espana[anio];
+  if (anio === DATOS.inicio) return `${anio} es el año de referencia: todas las comunidades parten de cero`;
+  const mas = e.sobrecoste >= 0;
+  return `En ${anio}, un hogar medio paga ${euros.format(Math.abs(e.sobrecoste))} € ${mas ? "más" : "menos"} al año que en ${DATOS.inicio} por comprar lo mismo`;
+}
+
+function pintarPanel() {
+  document.getElementById("titulo").textContent = titulo();
+  const c = elegido;
+  document.getElementById("panel").hidden = !c;
+  if (!c) return;
+  const d = dato(c);
+  document.getElementById("detalle-nombre").textContent = c.nombre;
+  document.getElementById("detalle-cifra").textContent = eur(d.sobrecoste);
+  document.getElementById("detalle-cifra-texto").textContent = `al año frente a ${DATOS.inicio} (en ${anio})`;
+  document.getElementById("detalle-datos").innerHTML = `
+    <dt>Poder adquisitivo</dt><dd><span class="chip" style="background:${css(colorPoder(d.poder))}"></span>${pct(d.poder)}</dd>
+    <dt>Salarios / precios</dt><dd>${pct(d.var_salario)} / ${pct(d.var_ipc)}</dd>`;
+
+  const grupos = d.grupos.slice(0, 3);
+  grupos.push(["Resto", d.grupos.slice(3).reduce((s, g) => s + g[1], 0)]);
+  const maximo = Math.max(...grupos.map(g => Math.abs(g[1])), 1);
+  document.getElementById("barras").innerHTML = grupos.map(g => `
+    <div class="barra">
+      <span class="barra-nombre" title="${g[0]}">${g[0]}</span>
+      <span class="barra-pista"><span class="barra-relleno${g[1] < 0 ? " negativo" : ""}" style="width:${Math.abs(g[1]) / maximo * 100}%"></span></span>
+      <span class="barra-valor num">${eur(g[1])}</span>
+    </div>`).join("");
+
+}
+
+document.getElementById("volver").addEventListener("click", () => elegir(null));
+
+const deslizador = document.getElementById("anio");
+deslizador.min = DATOS.inicio;
+deslizador.max = DATOS.fin;
+document.getElementById("anios").innerHTML = ANIOS.map(a => `<span data-a="${a}">${a}</span>`).join("");
+document.getElementById("anios").addEventListener("click", e => {
+  if (e.target.dataset.a) { pausar(); ponerAnio(+e.target.dataset.a); }
+});
+
+function ponerAnio(a) {
+  anio = a;
+  deslizador.value = a;
+  deslizador.style.setProperty("--progreso", `${(a - DATOS.inicio) / (DATOS.fin - DATOS.inicio) * 100}%`);
+  document.getElementById("anio-grande").textContent = a;
+  document.querySelectorAll("#anios span").forEach(s => s.classList.toggle("activo", +s.dataset.a === a));
+  pintarPanel();
+  redibujar();
+}
+deslizador.addEventListener("input", () => { pausar(); ponerAnio(+deslizador.value); });
+
+const ICONO_PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+const ICONO_PAUSA = '<svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>';
+const boton = document.getElementById("reproducir");
+let temporizador = null;
+
+function pausar() {
+  reproduciendo = false;
+  clearInterval(temporizador);
+  boton.innerHTML = ICONO_PLAY;
+  boton.setAttribute("aria-label", "Reproducir la evolución");
+}
+function reproducir() {
+  reproduciendo = true;
+  boton.innerHTML = ICONO_PAUSA;
+  boton.setAttribute("aria-label", "Pausar");
+  if (anio === DATOS.fin) ponerAnio(DATOS.inicio);
+  temporizador = setInterval(() => {
+    if (anio >= DATOS.fin) return pausar();
+    ponerAnio(anio + 1);
+  }, 1100);
+}
+boton.addEventListener("click", () => reproduciendo ? pausar() : reproducir());
+boton.innerHTML = ICONO_PLAY;
+
+const b3d = document.getElementById("vista-3d"), bPlana = document.getElementById("vista-plana"), bGirar = document.getElementById("girar");
+b3d.addEventListener("click", () => { alternarGiro(false); b3d.setAttribute("aria-pressed", true); bPlana.setAttribute("aria-pressed", false); volarA(VISTA_3D); });
+bPlana.addEventListener("click", () => { alternarGiro(false); bPlana.setAttribute("aria-pressed", true); b3d.setAttribute("aria-pressed", false); volarA(VISTA_PLANA); });
+
+let ultimo = 0;
+function girar(t) {
+  if (!girando) return;
+  const dt = ultimo ? t - ultimo : 16;
+  ultimo = t;
+  mapa.setProps({ initialViewState: { ...vista, bearing: vista.bearing + dt * .006 } });
+  requestAnimationFrame(girar);
+}
+function alternarGiro(activar) {
+  girando = activar;
+  bGirar.setAttribute("aria-pressed", activar);
+  if (activar) {
+    if (vista.pitch < 20) { b3d.click(); setTimeout(() => alternarGiro(true), 1500); girando = false; return; }
+    ultimo = 0;
+    requestAnimationFrame(girar);
+  }
+}
+bGirar.addEventListener("click", () => alternarGiro(!girando));
+
+
+document.getElementById("degradado").style.background =
+  `linear-gradient(to right, ${PARADAS.map(([t, c]) => `${css(c)} ${(t + 1) * 50}%`).join(", ")})`;
+
+ponerAnio(anio);
+
+if (!SIN_MOVIMIENTO) {
+  setTimeout(() => volarA(VISTA_3D, 2600), 300);
+  setTimeout(() => reproducir(), 1200);
+}
+</script>
+</body>
+</html>

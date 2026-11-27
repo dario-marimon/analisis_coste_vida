@@ -1,13 +1,16 @@
-"""Genera las dos visualizaciones del apartado 6 a partir del almacén MySQL.
+"""Genera las visualizaciones del apartado 6 a partir del almacén MySQL.
 
-1. mapa_comunidades: poder adquisitivo y sobrecoste por hogar 2019-2025 por comunidad.
-2. evolucion_precios: IPC mensual por grupo de gasto (media de 2019 = 100), por territorio.
+evolucion_precios: IPC mensual por grupo de gasto (media de 2019 = 100), por territorio.
+mapa_3d: mapa 3D de las comunidades; altura = sobrecoste anual del hogar medio frente a 2019,
+color = variación del poder adquisitivo del salario medio. Un año por fotograma, 2019-2025.
 
 Uso (desde la raíz del repo, con MySQL levantado y cargado por el ETL):
     .venv/bin/python visualizations/generar_visualizaciones.py
 """
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -48,124 +51,20 @@ def conectar():
     return create_engine(url)
 
 
-def calcular_comunidades(motor):
-    precios = pd.read_sql(f"""
-        SELECT p.id_territorio, g.cod_grupo, d.anio, AVG(p.indice) AS indice
-        FROM hecho_precios p
-        JOIN dim_tiempo d ON d.id_tiempo = p.id_tiempo
-        JOIN dim_grupo_gasto g ON g.id_grupo = p.id_grupo
-        WHERE d.anio IN ({INICIO}, {FIN})
-        GROUP BY p.id_territorio, g.cod_grupo, d.anio""", motor)
-    precios = precios.pivot_table(index=["id_territorio", "cod_grupo"], columns="anio", values="indice")
-    var_precios = (precios[FIN] / precios[INICIO] - 1).rename("var_precio").reset_index()
-
-    salarios = pd.read_sql(f"""
-        SELECT c.id_territorio, d.anio, AVG(c.coste_salarial_total) AS salario
-        FROM hecho_coste_laboral c
-        JOIN dim_tiempo d ON d.id_tiempo = c.id_tiempo
-        JOIN dim_sector s ON s.id_sector = c.id_sector
-        WHERE s.cod_sector = 'B_S' AND d.anio IN ({INICIO}, {FIN})
-        GROUP BY c.id_territorio, d.anio""", motor)
-    salarios = salarios.pivot(index="id_territorio", columns="anio", values="salario")
-
-    gasto = pd.read_sql(f"""
-        SELECT h.id_territorio, g.cod_grupo, h.gasto_medio_hogar
-        FROM hecho_gasto_hogares h
-        JOIN dim_grupo_gasto g ON g.id_grupo = h.id_grupo
-        WHERE h.id_tiempo = {INICIO} AND g.cod_grupo <> '00'""", motor)
-    gasto = gasto.merge(var_precios, on=["id_territorio", "cod_grupo"])
-    gasto["sobrecoste"] = gasto.gasto_medio_hogar * gasto.var_precio
-    completos = gasto.groupby("id_territorio").cod_grupo.nunique() == 13
-    gasto = gasto[gasto.id_territorio.isin(completos[completos].index)]
-
-    territorios = pd.read_sql("""
-        SELECT id_territorio, nombre, cod_nuts FROM dim_territorio WHERE nivel = 'CCAA'""", motor)
-    t = territorios.set_index("id_territorio")
-    ipc = var_precios[var_precios.cod_grupo == "00"].set_index("id_territorio").var_precio
-    t["salario_inicio"] = salarios[INICIO]
-    t["salario_fin"] = salarios[FIN]
-    t["var_salario"] = salarios[FIN] / salarios[INICIO] - 1
-    t["var_ipc"] = ipc
-    t["poder_adquisitivo"] = (1 + t.var_salario) / (1 + t.var_ipc) - 1
-    t["sobrecoste"] = gasto.groupby("id_territorio").sobrecoste.sum()
-
-    principal = gasto.loc[gasto.groupby("id_territorio").sobrecoste.idxmax()].set_index("id_territorio")
-    t["grupo_principal"] = principal.cod_grupo.map(NOMBRES_CORTOS)
-    t["euros_principal"] = principal.sobrecoste
-    # Ceuta y Melilla no tienen datos de la ETCL ni de la EPF completa: se quedan sin valor
-    t.loc[t.nombre.isin(["Ceuta", "Melilla"]), ["poder_adquisitivo", "sobrecoste"]] = None
-    return t.reset_index()
+DESTACADOS = {"01": "#257de0", "04": "#f47230", "11": "#00b894", "08": "#f2a600"}
+TINTA, TINTA_SUAVE, REJILLA, EJE = "#191919", "#666666", "#ececec", "#c2c2c2"
+LETRA = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 
 
-def texto_hover(fila):
-    if pd.isna(fila.poder_adquisitivo):
-        return f"<b>{fila.nombre}</b><br>Sin datos de salarios ni de gasto completo"
-    return (f"<b>{fila.nombre}</b><br>"
-            f"Poder adquisitivo: {fila.poder_adquisitivo * 100:+.1f} %<br>"
-            f"Salario: {fila.salario_inicio:,.0f} € → {fila.salario_fin:,.0f} € al mes "
-            f"({fila.var_salario * 100:+.1f} %)<br>"
-            f"Precios (IPC general): {fila.var_ipc * 100:+.1f} %<br>"
-            f"Sobrecoste por hogar: {fila.sobrecoste:,.0f} € al año<br>"
-            f"Grupo que más aporta: {fila.grupo_principal} ({fila.euros_principal:,.0f} €)"
-            ).replace(",", ".")
-
-
-def mover(coordenadas, dx, dy):
-    if isinstance(coordenadas[0], (int, float)):
-        return [coordenadas[0] + dx, coordenadas[1] + dy]
-    return [mover(c, dx, dy) for c in coordenadas]
-
-
-def mapa_comunidades(datos):
-    geojson = json.load(open(GEOJSON, encoding="utf-8"))
-    geojson["features"] = [f for f in geojson["features"] if f["properties"]["CNTR_CODE"] == "ES"]
-    # Canarias se acerca a la península, como en los mapas habituales de España
-    for f in geojson["features"]:
-        if f["properties"]["NUTS_ID"] == "ES70":
-            f["geometry"]["coordinates"] = mover(f["geometry"]["coordinates"], 6, 6.5)
-    hover = datos.apply(texto_hover, axis=1)
-    sin_datos = datos[datos.poder_adquisitivo.isna()]
-
-    limite = datos.poder_adquisitivo.abs().max() * 100
-    capa_poder = go.Choropleth(
-        geojson=geojson, featureidkey="properties.NUTS_ID",
-        locations=datos.cod_nuts, z=datos.poder_adquisitivo * 100,
-        zmin=-limite, zmax=limite, colorscale="RdBu",
-        colorbar=dict(title="%", ticksuffix=" %"),
-        text=hover, hovertemplate="%{text}<extra></extra>", marker_line_color="white")
-    capa_sobrecoste = go.Choropleth(
-        geojson=geojson, featureidkey="properties.NUTS_ID",
-        locations=datos.cod_nuts, z=datos.sobrecoste, colorscale="Oranges",
-        colorbar=dict(title="€ al año"), visible=False,
-        text=hover, hovertemplate="%{text}<extra></extra>", marker_line_color="white")
-    capa_gris = go.Choropleth(
-        geojson=geojson, featureidkey="properties.NUTS_ID",
-        locations=sin_datos.cod_nuts, z=[0] * len(sin_datos),
-        colorscale=[[0, "lightgrey"], [1, "lightgrey"]], showscale=False,
-        text=hover[sin_datos.index], hovertemplate="%{text}<extra></extra>", marker_line_color="white")
-
-    titulo_poder = f"Variación del poder adquisitivo del salario medio, {INICIO}-{FIN}"
-    titulo_sobrecoste = f"Sobrecoste anual de un hogar medio para mantener el consumo de {INICIO}, en {FIN}"
-    recuadro = go.Scattergeo(
-        lon=[-12.6, -6.9, -6.9, -12.6, -12.6], lat=[33.7, 33.7, 36.2, 36.2, 33.7],
-        mode="lines", line=dict(color="grey", width=1), hoverinfo="skip", showlegend=False)
-    fig = go.Figure([capa_poder, capa_sobrecoste, capa_gris, recuadro])
-    fig.update_geos(fitbounds="locations", visible=False)
-    fig.update_layout(
-        title=titulo_poder, width=1000, height=650, margin=dict(l=10, r=10, t=90, b=40),
-        updatemenus=[dict(
-            type="buttons", direction="right", x=0, y=1.08, xanchor="left",
-            buttons=[
-                dict(label="Poder adquisitivo", method="update",
-                     args=[{"visible": [True, False, True, True]}, {"title": titulo_poder}]),
-                dict(label="Sobrecoste por hogar", method="update",
-                     args=[{"visible": [False, True, True, True]}, {"title": titulo_sobrecoste}]),
-            ])],
-        annotations=[dict(
-            text="Fuente: INE (IPC, ETCL y EPF). Ceuta y Melilla sin datos. "
-                 "Poder adquisitivo = (1 + Δsalario) / (1 + ΔIPC) − 1.",
-            x=0, y=-0.04, xref="paper", yref="paper", showarrow=False, font=dict(size=11))])
-    return fig
+def separar(valores, hueco):
+    orden = sorted(range(len(valores)), key=lambda i: valores[i])
+    pos = list(valores)
+    for _ in range(100):
+        for a, b in zip(orden, orden[1:]):
+            if pos[b] - pos[a] < hueco:
+                medio = (pos[a] + pos[b]) / 2
+                pos[a], pos[b] = medio - hueco / 2, medio + hueco / 2
+    return pos
 
 
 def evolucion_precios(motor):
@@ -184,59 +83,214 @@ def evolucion_precios(motor):
     serie["nombre"] = serie.nombre.replace("Total Nacional", "España")
 
     territorios = list(dict.fromkeys(serie.nombre))
-    grupos = sorted(serie.cod_grupo.unique())
-    colores = dict(zip([g for g in grupos if g != "00"], [
-        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2",
-        "#7f7f7f", "#bcbd22", "#17becf", "#393b79", "#ad494a", "#637939"]))
-
-    # Por defecto solo se ven el índice general y los grupos que más se separan; el resto, con un clic
-    destacados = ["00", "01", "04", "07", "08", "11"]
-
-    def visibilidad(territorio_elegido):
-        return [(True if g in destacados else "legendonly") if t == territorio_elegido else False
-                for t in territorios for g in grupos]
+    resto = [g for g in sorted(serie.cod_grupo.unique()) if g != "00" and g not in DESTACADOS]
+    orden = resto + list(DESTACADOS) + ["00"]
 
     fig = go.Figure()
+    textos = {}
     for territorio in territorios:
-        for grupo in grupos:
-            s = serie[(serie.nombre == territorio) & (serie.cod_grupo == grupo)]
-            general = grupo == "00"
+        datos_t = serie[serie.nombre == territorio]
+        for grupo in orden:
+            s = datos_t[datos_t.cod_grupo == grupo]
+            if grupo in resto:
+                linea = dict(color="#e0e0e0", width=1)
+                leyenda = dict(name="Resto de grupos", legendgroup="resto", showlegend=grupo == resto[0])
+            elif grupo == "00":
+                linea = dict(color=TINTA, width=3.2)
+                leyenda = dict(name=NOMBRES_CORTOS[grupo], legendgroup=grupo)
+            else:
+                linea = dict(color=DESTACADOS[grupo], width=2.4)
+                leyenda = dict(name=NOMBRES_CORTOS[grupo], legendgroup=grupo)
             fig.add_trace(go.Scatter(
-                x=s.fecha, y=s.indice_2019, mode="lines", name=NOMBRES_CORTOS[grupo],
-                line=dict(color="black" if general else colores[grupo], width=4 if general else 1.8),
-                hovertemplate=f"{NOMBRES_CORTOS[grupo]}<br>%{{x|%m/%Y}}: %{{y:.1f}}<extra></extra>"))
-    for traza, visible in zip(fig.data, visibilidad("España")):
-        traza.visible = visible
+                x=s.fecha, y=s.indice_2019, mode="lines", line=linea, **leyenda,
+                hovertemplate=f"{NOMBRES_CORTOS[grupo]}: %{{y:.1f}}<extra></extra>"))
+
+        finales = datos_t[datos_t.fecha == datos_t.fecha.max()].set_index("cod_grupo").indice_2019
+        etiquetados = list(DESTACADOS) + ["00"]
+        rango = datos_t.indice_2019.max() - datos_t.indice_2019.min()
+        posiciones = separar([finales[g] for g in etiquetados], rango * 0.05)
+        notas = []
+        for grupo, y in zip(etiquetados, posiciones):
+            color = TINTA if grupo == "00" else DESTACADOS[grupo]
+            valor = f"{finales[grupo]:.1f}".replace(".", ",")
+            notas.append(dict(
+                x=datos_t.fecha.max(), y=y, xanchor="left", xshift=10, showarrow=False,
+                text=f"<span style='color:{color}'>●</span> {NOMBRES_CORTOS[grupo]} <b>{valor}</b>",
+                font=dict(size=13, color=TINTA)))
+        notas.append(dict(x=0, y=-0.12, xref="paper", yref="paper", xanchor="left", showarrow=False,
+                          text="Fuente: INE, IPC por grupos ECOICOP y comunidad autónoma. "
+                               "Haz clic en la leyenda para mostrar u ocultar grupos.",
+                          font=dict(size=11, color=TINTA_SUAVE)))
+
+        anual = datos_t[datos_t.anio.isin([INICIO, FIN]) & (datos_t.cod_grupo != "00")]
+        anual = anual.groupby(["cod_grupo", "anio"]).indice.mean().unstack()
+        mayor = (anual[FIN] / anual[INICIO]).idxmax()
+        en = "En España" if territorio == "España" else f"En {territorio}"
+        textos[territorio] = (
+            f"<b>{en}, lo que más sube desde {INICIO} es {NOMBRES_CORTOS[mayor].lower()}</b><br>"
+            f"<span style='font-size:14px;color:{TINTA_SUAVE}'>Índice de precios por grupo de gasto, "
+            f"mensual, {INICIO}-{FIN}. Media de {INICIO} = 100</span>", notas)
+
+    por_territorio = len(orden)
+
+    def visibles(elegido):
+        return [territorios[i // por_territorio] == elegido for i in range(len(fig.data))]
+
+    for traza, v in zip(fig.data, visibles("España")):
+        traza.visible = v
 
     botones = [dict(label=t, method="update", args=[
-        {"visible": visibilidad(t)},
-        {"title.text": f"Evolución de los precios por grupo de gasto, {t} (media de {INICIO} = 100)"}])
-        for t in territorios]
+        {"visible": visibles(t)},
+        {"title.text": textos[t][0], "annotations": textos[t][1]}]) for t in territorios]
 
-    fig.add_hline(y=100, line_dash="dot", line_color="grey")
+    fig.add_hline(y=100, line_color=EJE, line_width=1)
     fig.update_layout(
-        title=dict(text=f"Evolución de los precios por grupo de gasto, España (media de {INICIO} = 100)",
-                   y=0.97),
-        width=1100, height=650, template="plotly_white", hovermode="closest",
-        yaxis_title="Índice (media de 2019 = 100)", margin=dict(t=120, b=60),
-        legend=dict(title="Grupo de gasto (clic para mostrar u ocultar)"),
-        updatemenus=[dict(buttons=botones, x=0, y=1.1, xanchor="left", yanchor="top")],
-        annotations=[dict(text="Fuente: INE, IPC por grupos ECOICOP y comunidad autónoma.",
-                          x=0, y=-0.1, xref="paper", yref="paper", showarrow=False, font=dict(size=11))])
+        title=dict(text=textos["España"][0], x=0.02, xanchor="left", y=0.96,
+                   font=dict(size=21, color=TINTA)),
+        annotations=textos["España"][1], separators=",.",
+        width=1200, height=700, plot_bgcolor="white", paper_bgcolor="white",
+        font=dict(family=LETRA, color=TINTA_SUAVE, size=13),
+        margin=dict(l=60, r=280, t=185, b=80), hovermode="x unified",
+        hoverlabel=dict(bgcolor="white", bordercolor=EJE, font=dict(family=LETRA, color=TINTA, size=12)),
+        legend=dict(orientation="h", x=0.27, y=1.03, xanchor="left", yanchor="bottom",
+                    font=dict(size=12, color=TINTA), itemclick="toggle", itemdoubleclick="toggleothers"),
+        xaxis=dict(showgrid=False, showline=True, linecolor=EJE, ticks="outside", tickcolor=EJE,
+                   dtick="M12", tickformat="%Y", range=[f"{INICIO}-01-01", f"{FIN}-12-15"], showspikes=True, spikecolor=EJE, spikethickness=1,
+                   spikedash="solid", spikemode="across"),
+        yaxis=dict(gridcolor=REJILLA, zeroline=False, title=None, ticks="", nticks=7),
+        updatemenus=[dict(buttons=botones, x=0, xanchor="left", y=1.1, yanchor="bottom",
+                          bgcolor="white", bordercolor=EJE, font=dict(color=TINTA, size=13),
+                          showactive=True)])
     return fig
+
+
+NOMBRES_MAPA = {
+    "ES61": "Andalucía", "ES24": "Aragón", "ES12": "Asturias", "ES53": "Baleares",
+    "ES70": "Canarias", "ES13": "Cantabria", "ES41": "Castilla y León", "ES42": "Castilla-La Mancha",
+    "ES51": "Cataluña", "ES52": "C. Valenciana", "ES43": "Extremadura", "ES11": "Galicia",
+    "ES30": "Madrid", "ES62": "Murcia", "ES22": "Navarra", "ES21": "País Vasco",
+    "ES23": "La Rioja", "ES63": "Ceuta", "ES64": "Melilla",
+}
+VECINOS = ["PT11", "PT15", "PT19", "PT1A", "PT1B", "PT1C", "PT1D", "FRI1", "FRI2", "FRI3",
+           "FRJ1", "FRJ2", "FRK1", "FRK2", "FRL0", "FRM0"]
+DESPLAZAMIENTO_CANARIAS = (6, 6.5)
+
+
+def indicadores_por_anio(motor):
+    precios = pd.read_sql(f"""
+        SELECT p.id_territorio, g.cod_grupo, d.anio, AVG(p.indice) AS indice
+        FROM hecho_precios p
+        JOIN dim_tiempo d ON d.id_tiempo = p.id_tiempo
+        JOIN dim_grupo_gasto g ON g.id_grupo = p.id_grupo
+        WHERE d.anio BETWEEN {INICIO} AND {FIN}
+        GROUP BY p.id_territorio, g.cod_grupo, d.anio""", motor)
+    precios = precios.pivot_table(index=["id_territorio", "cod_grupo"], columns="anio", values="indice")
+    var_precios = precios.div(precios[INICIO], axis=0) - 1
+
+    salarios = pd.read_sql(f"""
+        SELECT c.id_territorio, d.anio, AVG(c.coste_salarial_total) AS salario
+        FROM hecho_coste_laboral c
+        JOIN dim_tiempo d ON d.id_tiempo = c.id_tiempo
+        JOIN dim_sector s ON s.id_sector = c.id_sector
+        WHERE s.cod_sector = 'B_S' AND d.anio BETWEEN {INICIO} AND {FIN}
+        GROUP BY c.id_territorio, d.anio""", motor)
+    salarios = salarios.pivot(index="id_territorio", columns="anio", values="salario")
+
+    gasto = pd.read_sql(f"""
+        SELECT h.id_territorio, g.cod_grupo, h.gasto_medio_hogar
+        FROM hecho_gasto_hogares h
+        JOIN dim_grupo_gasto g ON g.id_grupo = h.id_grupo
+        WHERE h.id_tiempo = {INICIO} AND g.cod_grupo <> '00'""", motor)
+    gasto = gasto.set_index(["id_territorio", "cod_grupo"]).gasto_medio_hogar
+    completos = gasto.groupby(level=0).size() == 13
+
+    territorios = pd.read_sql("""
+        SELECT id_territorio, nombre, nivel, cod_nuts FROM dim_territorio""", motor)
+
+    resultado = {}
+    for t in territorios.itertuples():
+        if not completos.get(t.id_territorio, False) or t.id_territorio not in salarios.index:
+            resultado[t.id_territorio] = None
+            continue
+        anios = {}
+        for anio in range(INICIO, FIN + 1):
+            var_ipc = var_precios.loc[(t.id_territorio, "00"), anio]
+            var_salario = salarios.loc[t.id_territorio, anio] / salarios.loc[t.id_territorio, INICIO] - 1
+            aportes = (gasto[t.id_territorio] * var_precios.loc[t.id_territorio, anio]).dropna()
+            aportes = aportes.sort_values(ascending=False)
+            anios[anio] = dict(
+                salario=round(salarios.loc[t.id_territorio, anio], 2),
+                var_salario=round(var_salario, 5),
+                var_ipc=round(var_ipc, 5),
+                poder=round((1 + var_salario) / (1 + var_ipc) - 1, 5),
+                sobrecoste=round(aportes.sum(), 2),
+                grupos=[[NOMBRES_CORTOS[g], round(e, 2)] for g, e in aportes.items()])
+        resultado[t.id_territorio] = anios
+    return territorios, resultado
+
+
+def redondear(coordenadas, dx=0, dy=0):
+    if isinstance(coordenadas[0], (int, float)):
+        return [round(coordenadas[0] + dx, 3), round(coordenadas[1] + dy, 3)]
+    return [redondear(c, dx, dy) for c in coordenadas]
+
+
+def centro(multipoligono):
+    def area_y_centro(anillo):
+        a = cx = cy = 0
+        for (x1, y1), (x2, y2) in zip(anillo, anillo[1:]):
+            cruz = x1 * y2 - x2 * y1
+            a += cruz
+            cx += (x1 + x2) * cruz
+            cy += (y1 + y2) * cruz
+        return a / 2, cx / (3 * a), cy / (3 * a)
+
+    mayor = max((area_y_centro(p[0]) for p in multipoligono), key=lambda r: abs(r[0]))
+    return [round(mayor[1], 3), round(mayor[2], 3)]
+
+
+def mapa_3d(motor):
+    territorios, indicadores = indicadores_por_anio(motor)
+    geo = json.load(open(GEOJSON, encoding="utf-8"))
+    por_nuts = {f["properties"]["NUTS_ID"]: f for f in geo["features"]}
+
+    comunidades, vecinos = [], []
+    for t in territorios[territorios.nivel == "CCAA"].itertuples():
+        dx, dy = DESPLAZAMIENTO_CANARIAS if t.cod_nuts == "ES70" else (0, 0)
+        forma = redondear(por_nuts[t.cod_nuts]["geometry"]["coordinates"], dx, dy)
+        comunidades.append(dict(
+            nuts=t.cod_nuts, nombre=t.nombre, corto=NOMBRES_MAPA[t.cod_nuts],
+            centro=centro(forma), forma=forma, datos=indicadores[t.id_territorio]))
+    for nuts in VECINOS:
+        vecinos.append(redondear(por_nuts[nuts]["geometry"]["coordinates"]))
+
+    datos = dict(inicio=INICIO, fin=FIN, espana=indicadores[1],
+                 comunidades=comunidades, vecinos=vecinos)
+    plantilla = (SALIDA / "plantilla_mapa_3d.html").read_text(encoding="utf-8")
+    return plantilla.replace("__DATOS__", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
+
+
+def capturar(html, png):
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        print("Sin Chrome: no se genera", png.name)
+        return
+    subprocess.run([chrome, "--headless=new", "--enable-unsafe-swiftshader", "--use-angle=swiftshader",
+                    "--hide-scrollbars", "--window-size=1600,1000", "--force-device-scale-factor=2",
+                    "--virtual-time-budget=8000", f"--screenshot={png}",
+                    f"file://{html}?captura"], check=True, capture_output=True)
 
 
 def main():
     motor = conectar()
-    datos = calcular_comunidades(motor)
-    print(datos[["nombre", "var_salario", "var_ipc", "poder_adquisitivo", "sobrecoste"]]
-          .sort_values("poder_adquisitivo", ascending=False).round(3).to_string(index=False))
+    fig = evolucion_precios(motor)
+    fig.write_html(SALIDA / "evolucion_precios.html", include_plotlyjs="cdn")
+    fig.write_image(SALIDA / "evolucion_precios.png", scale=2)
+    print("Escrito visualizations/evolucion_precios.html y .png")
 
-    for nombre, fig in [("mapa_comunidades", mapa_comunidades(datos)),
-                        ("evolucion_precios", evolucion_precios(motor))]:
-        fig.write_html(SALIDA / f"{nombre}.html", include_plotlyjs="cdn")
-        fig.write_image(SALIDA / f"{nombre}.png", scale=2)
-        print(f"Escrito visualizations/{nombre}.html y .png")
+    (SALIDA / "mapa_3d.html").write_text(mapa_3d(motor), encoding="utf-8")
+    capturar(SALIDA / "mapa_3d.html", SALIDA / "mapa_3d.png")
+    print("Escrito visualizations/mapa_3d.html y .png")
 
 
 if __name__ == "__main__":
