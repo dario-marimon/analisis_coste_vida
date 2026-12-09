@@ -30,3 +30,16 @@ kitchen.sh -file="$(pwd)/etl/pentaho/etl_completo.kjb"   # ETL: CSV en data/proc
 ```
 
 Para la carga en MySQL, Pentaho necesita el driver `mysql-connector-j` en `data-integration/lib/` y las variables `APD_DB_HOST`, `APD_DB_PORT`, `APD_DB_NAME`, `APD_DB_USER` y `APD_DB_PASSWORD` en `~/.kettle/kettle.properties`.
+
+## Referencias
+
+- INE. Índice de Precios de Consumo, base 2025 (tabla 76136). https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/76136.csv
+- INE. Encuesta Trimestral de Coste Laboral (tabla 6061). https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/6061.csv
+- INE. Encuesta de Presupuestos Familiares (tabla 73991). https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/73991.csv
+- INE. API Tempus. https://ine.es/dyngs/DAB/index.htm?cid=1100
+- Wikidata Query Service (SPARQL). https://query.wikidata.org/
+- Eurostat GISCO, regiones NUTS 2024. https://gisco-services.ec.europa.eu/distribution/v2/nuts/
+
+## Licencia
+
+MIT. Ver `LICENSE`.
