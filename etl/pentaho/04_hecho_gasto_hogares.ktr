@@ -444,53 +444,6 @@
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
-    <notepad>
-      <note>6. hecho_gasto_hogares (EPF, anual). Solo "Dato base" (las variaciones se recalculan, son redundantes).
-En la EPF "Índice general" es el GASTO TOTAL (grupo 00). Los "." del INE (dato no publicado) pasan a nulo;
-las combinaciones sin ningún dato (21, todas de Ceuta y Melilla) no entran en el hecho y se listan en
-validacion/val_epf_sin_dato.csv.</note>
-      <xloc>40</xloc>
-      <yloc>10</yloc>
-      <width>760</width>
-      <heigth>70</heigth>
-      <fontname>Sans</fontname>
-      <fontsize>9</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>14</fontcolorred>
-      <fontcolorgreen>58</fontcolorgreen>
-      <fontcolorblue>90</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
-    <notepad>
-      <note>Lo ejecuta etl_completo.kjb (o se abre y ejecuta suelto). Parámetros: DIR_RAW (fuentes) y DIR_SALIDA
-(tablas en CSV y carpeta validacion/). Las dimensiones las genera 01_dimensiones.ktr: los hechos
-las leen de DIR_SALIDA para buscar id_territorio, id_grupo e id_sector, así que se ejecuta antes.</note>
-      <xloc>860</xloc>
-      <yloc>10</yloc>
-      <width>700</width>
-      <heigth>50</heigth>
-      <fontname>Sans</fontname>
-      <fontsize>9</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>14</fontcolorred>
-      <fontcolorgreen>58</fontcolorgreen>
-      <fontcolorblue>90</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
   </notepads>
   <connection>
     <name>apd_mysql</name>

@@ -444,52 +444,6 @@
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
-    <notepad>
-      <note>4. hecho_precios (IPC base 2025, mensual). Se filtran Índice y Variación anual; se pivotan a columnas;
-var_anual se recalcula con el índice de hace 12 meses (LAG 12) y se valida contra la publicada por el INE
-(diferencias &gt; 0,06 puntos -&gt; validacion/val_ipc_var_anual.csv; con los datos actuales sale vacío: solo hay redondeo).</note>
-      <xloc>40</xloc>
-      <yloc>10</yloc>
-      <width>760</width>
-      <heigth>55</heigth>
-      <fontname>Sans</fontname>
-      <fontsize>9</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>14</fontcolorred>
-      <fontcolorgreen>58</fontcolorgreen>
-      <fontcolorblue>90</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
-    <notepad>
-      <note>Lo ejecuta etl_completo.kjb (o se abre y ejecuta suelto). Parámetros: DIR_RAW (fuentes) y DIR_SALIDA
-(tablas en CSV y carpeta validacion/). Las dimensiones las genera 01_dimensiones.ktr: los hechos
-las leen de DIR_SALIDA para buscar id_territorio, id_grupo e id_sector, así que se ejecuta antes.</note>
-      <xloc>860</xloc>
-      <yloc>10</yloc>
-      <width>700</width>
-      <heigth>50</heigth>
-      <fontname>Sans</fontname>
-      <fontsize>9</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>14</fontcolorred>
-      <fontcolorgreen>58</fontcolorgreen>
-      <fontcolorblue>90</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
   </notepads>
   <connection>
     <name>apd_mysql</name>

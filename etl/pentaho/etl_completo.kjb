@@ -449,28 +449,5 @@ DELETE FROM dim_sector;
     </hop>
   </hops>
   <notepads>
-    <notepad>
-      <note>ETL de la práctica de APD. Comprueba que están las fuentes, vacía las tablas de MySQL y ejecuta en orden las dimensiones y los tres hechos.
-Cada tabla se guarda en CSV (data/processed) y se carga en MySQL (conexión apd_mysql, con las credenciales en ~/.kettle/kettle.properties).
-Las dimensiones van primero porque los hechos buscan en ellas sus claves. Si algo falla, el job se detiene (rama roja).</note>
-      <xloc>40</xloc>
-      <yloc>40</yloc>
-      <width>940</width>
-      <heigth>55</heigth>
-      <fontname>Sans</fontname>
-      <fontsize>9</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>14</fontcolorred>
-      <fontcolorgreen>58</fontcolorgreen>
-      <fontcolorblue>90</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
   </notepads>
 </job>
