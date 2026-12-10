@@ -51,7 +51,8 @@ def conectar():
     return create_engine(url)
 
 
-DESTACADOS = {"01": "#257de0", "04": "#f47230", "11": "#00b894", "08": "#f2a600"}
+DESTACADOS = {"01": "#257de0", "11": "#00b894", "12": "#d6336c", "02": "#6a4ce2", "04": "#f47230",
+              "08": "#f2a600"}
 TINTA, TINTA_SUAVE, REJILLA, EJE = "#191919", "#666666", "#ececec", "#c2c2c2"
 LETRA = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 
